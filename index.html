@@ -168,7 +168,7 @@ nav a{margin-left:10px}
 </div></div><a href="#method">Data &amp; methods ↓</a></nav></header>
 <main class="wrap"><div id="catalogStatus" role="status"></div>
 <div class="sections" aria-label="Dashboard views" role="navigation">
-<a href="#explorer">Device explorer</a><a href="#atlas">Failure Atlas</a><a href="#taxonomy">Taxonomy</a><a href="#signals">Signals</a><a href="#recalls">Recalls</a>
+<a href="#explorer">Device explorer</a><a href="#atlas">Failure Atlas</a><a href="#taxonomy">Taxonomy</a><a href="#signals">Signals</a><a href="#recalls">Recalls</a><a href="#models">Models</a>
 </div>
 <div id="research" hidden>
 <div class="hero row"><div><div class="kicker" id="eyebrow"></div><h1 id="researchTitle"></h1><p id="intro"></p></div><button id="extract">Export CSV ↓</button></div>
@@ -176,6 +176,7 @@ nav a{margin-left:10px}
 <label id="familyControl">Discipline <select id="family"></select></label>
 <label id="windowControl">Period <select id="window"></select></label>
 <label id="queryControl">Find <input id="researchQuery" type="search" placeholder="Problem label or discipline"></label>
+<label id="productControl">Model <select id="product"><option value="">All models</option></select></label>
 <label id="cohortControl">Device <select id="cohort"><option value="">All six codes</option></select></label>
 <label id="lagControl">Reporting delay <select id="lag"><option value="30">30 days</option><option value="0">None</option></select></label>
 <label id="horizonControl">Follow-up <select id="horizon"><option value="90">90 days</option><option value="60">60 days</option><option value="30">30 days</option></select></label>
@@ -508,8 +509,54 @@ function rates(rows){
  return {flags,other,n,rate,adjusted:flags.length&&expected!==null?expected/flags.length:null}
 }
 
+const productPanel={"groups":[["FRN","BAXTER","88073",["3570009"]],["CBK","VYAIRE","89366",["301.100.030","301.100.130"]],["FRN","BAXTER","93191",["40800BAXUS"]],["FRN","INFUTRONIX","94124",["IT1025","IT1053","IT1062","IT1078","IT1124","IT1063"]]],"counts":{"BAXTER":[504,342,385,531,447,515,367,447,500,470,495,445,403,419,524,490,522,451,425,478,583,542,563,599,479,542,458,440,528,463,339,465,488,394,399,516,388,523,320,430,472,418,399,330,372,348,408,441,460,370,248,386,371,324,305,594,667,771,519,387,404,364,461,398,363,333],"3570009":[2,0,0,1,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,7,0,0,1,0,0,0,0,0,0,0,0,5,8,4,26,34,52,56,77,65,6,74,145,210,137,75,106,132,105,130,157,137,167,177,170,173,148,167,133,103,117],"VYAIRE":[131,211,210,157,131,147,151,141,154,164,122,151,116,147,178,157,192,173,137,164,174,143,140,195,62,119,100,120,156,92,112,107,113,131,74,135,109,106,75,87,146,137,137,122,126,137,78,101,71,65,68,50,25,16,29,18,16,37,24,26,35,20,39,41,36,68],"301.100.030":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,9,13,7,10,14,4,8,5,7,7,14,8,14,15,10,31,23,23,28],"301.100.130":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,3,2,1,1,3,0,1,3,0,1,1,0,2,0,1,1,1,4],"40800BAXUS":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,2,12,2,0,1,6,4,6,14,3,21,41,15,6,21,16,31,18,16,13],"INFUTRONIX":[4,0,1,4,0,2,4,1,0,4,0,7,3,2,2,5,1,2,5,2,5,1,1,6,1,2,34,2,11,10,14,5,6,21,20,13,11,11,16,3,200,174,119,91,119,191,27,10,7,5,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0],"IT1025":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"IT1053":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"IT1062":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"IT1078":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"IT1124":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"IT1063":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"release":"2026-12-09"}
+const additionalCases=[
+ ['89017','190284'],['92562','201609'],['94446','207226'],['95505','210440'],['96289','212493'],['97335','215246'],['98306','218214'],
+ ['96388','212754'],['96822','213729'],['97296','215111'],['92243','199975','199976']
+].map(([id,...records],i)=>[i<7?0:i<10?2:1,id,records])
+function productReplay(lag,days){
+ const cache=new Map()
+ function series(key){
+  if(!cache.has(key)){
+   const counts=productPanel.counts[key]||study.devices[key].counts
+   const rows=counts.map((n,i)=>({month:iso(Date.UTC(2020,6+i,1)/dayMs).slice(0,7),events:{total:n}}))
+   cache.set(key,new Map(signalsFor({rows}).map(s=>[s.r.month,s])))
+  }
+  return cache.get(key)
+ }
+ const extra=additionalCases.map(([index,id,records])=>{
+  const [code,firm,original,models]=productPanel.groups[index]
+  return [code,firm,id,models,original,records]
+ })
+ return [...productPanel.groups,...extra].flatMap(([code,firm,id,models,original,records])=>{
+  const [date,firstRecord]=study.devices[code].recalls.find(x=>x[2]===id)
+  const [, ,name,announcement,url]=notices.find(x=>x[1]===(original||id))
+  return models.map((model,index)=>{
+   const record=records?.[index]||firstRecord
+   const keys=[code,firm,model]
+   const months=[...series(code).keys()].map((month,i)=>{
+    const cutoff=Date.UTC(2021,i+1,0)/dayMs+lag
+    const lead=dayOf(date)-cutoff
+    const scores=keys.map(k=>series(k).get(month))
+    const flags=scores.map(s=>s?Number(s.flag&&s.delta>0):null)
+    return {month,cutoff,lead,scores,flags,near:lead>0&&lead<=days,ann:!original&&dayOf(announcement)>cutoff&&dayOf(announcement)-cutoff<=days}
+   })
+   return {code,firm,id,model,date,record,name,announcement:original?"":announcement,url:original?recallURL(record):url,months}
+  })
+ })
+}
+function pairedCases(products,level,ann=false){
+ const result=[]
+ for(const id of new Set(products.map(p=>p.id))){
+  const rows=products.filter(p=>p.id===id).flatMap(p=>p.months).filter(m=>(ann?m.ann:m.near)&&m.flags[level]!=null)
+  if(rows.length)result.push([0,level].map(i=>rows.some(m=>m.flags[i])))
+ }
+ return result
+}
+
 function researchApp(){
  const views={
+  models:['Manufacturer and model signals','Compare the same reporting spike detector at three levels across 15 selected FDA recall events.'],
   recalls:['Historical recall comparison','Were unusual increases in reports followed by recalls more often than other months? Compare five years of reporting with the dates firms began notifying customers.'],
   atlas:['Failure Atlas','Explore links between devices and reported problems. Select a device or label to inspect the underlying counts.'],
   taxonomy:['Engineering taxonomy','See how the atlas assigns FDA problem labels to engineering disciplines. Search a term to audit its classification.'],
@@ -523,7 +570,8 @@ function researchApp(){
  const option=(parent,text,value)=>{add(parent,'option',text).value=value}
  for(const k of [...Object.keys(taxonomy),'Unmapped'])option(family,k,k)
  for(const [k,v] of Object.entries(study.devices))option(el('cohort'),v.name+' ('+k+')',k)
- for(const key of ['cohort','lag','horizon'])el(key).onchange=draw
+ for(const [,firm,,models] of productPanel.groups)for(const k of models)option(el('product'),firm+' · '+k,k)
+ for(const key of ['product','cohort','lag','horizon'])el(key).onchange=draw
  function updateMonths(){
   const previous=period.value
   period.replaceChildren()
@@ -660,6 +708,66 @@ function researchApp(){
    const link=add(details,'a','FDA source ↗');link.href=s.r.eventsURL
   }
  }
+ function modelStudy(){
+  const lag=Number(el('lag').value),days=Number(el('horizon').value),key=el('product').value
+  const products=productReplay(lag,days).filter(p=>!key||key===p.model)
+  el('coverage').textContent=new Set(products.map(p=>p.id)).size+' recall events · '+products.length+' model numbers · 2021–25'
+  el('more').hidden=true
+  add(canvas,'h2','Did narrower signals flag more recalls?')
+  const comparison=table(['Comparison','Eligible recalls','Code flags','Narrower flags','Extra cases','Missed vs code'])
+  for(const ann of [false,true])for(const i of [1,2]){
+   const pool=products.filter(p=>!ann||p.announcement),pairs=pairedCases(pool,i,ann),tr=add(comparison,'tr')
+   cell(tr,(i===1?'Manufacturer':'Model')+' · before '+(ann?'announcement':'first notice'))
+   cell(tr,pairs.length+' / '+new Set(pool.map(p=>p.id)).size)
+   for(const test of [x=>x[0],x=>x[1],x=>!x[0]&&x[1],x=>x[0]&&!x[1]])cell(tr,pairs.length?pairs.filter(test).length:'—')
+  }
+  note('Each row compares the same eligible months in the '+days+' days before each date. One flag is enough to count a case. Announcements can follow customer notices, so a flag before publication may already be too late.','notice')
+  for(const p of products.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i)){
+   const hit=p.months.find(m=>m.near&&m.flags[1])
+   if(hit)note(p.firm+' · '+hit.month+' · '+hit.scores[1].actual+' reports versus a median of '+hit.scores[1].base+'. Modeled availability '+iso(hit.cutoff)+', '+hit.lead+' days before '+p.date+'. Manufacturer counts span multiple models.')
+  }
+  add(canvas,'h2','Evidence by model')
+  note('Days of lead before first notice, using a '+lag+'-day reporting delay. A dash means no eligible month. Select a model above for monthly counts and thresholds.')
+  const detail=table(['Recall','Model','First notice','Code','Manufacturer','Model signal','Months scored'])
+  for(const p of [...products].sort((a,b)=>a.date.localeCompare(b.date))){
+   const tr=add(detail,'tr')
+   add(cell(tr,''),'a',p.name+' ↗').href=p.url
+   cell(tr,p.model)
+   add(cell(tr,''),'a',p.date+' ↗').href=recallURL(p.record)
+   const near=p.months.filter(m=>m.near)
+   for(const i of [0,1,2]){
+    const rows=near.filter(m=>m.flags[i]!=null),first=rows.find(m=>m.flags[i])
+    cell(tr,first?first.lead+' days':rows.length?'No flag':'—')
+   }
+   cell(tr,near.filter(m=>m.flags[2]!=null).length+' / '+near.length)
+  }
+  note('These columns show each series independently. The comparison above restricts the code to months scored by its paired detector. A model needs seven consecutive months with positive report counts.')
+  add(canvas,'h2','How often did each screen flag?')
+  note('All eligible months in 2021–25, including months after recalls. Each series counts once per month. Frequent flags create more opportunities for coincidental matches.')
+  const burden=table(['Series','Upward months','Eligible months','Share flagged'])
+  for(const [i,key] of ['code','firm','model'].entries()){
+   for(const name of new Set(products.map(p=>p[key]))){
+    const rows=products.find(p=>p[key]===name).months.filter(m=>m.flags[i]!=null)
+    const n=rows.filter(m=>m.flags[i]).length,tr=add(burden,'tr')
+    for(const v of [name,n,rows.length,rows.length?(100*n/rows.length).toFixed(1)+'%':'—'])cell(tr,v)
+   }
+  }
+  if(key){
+   const p=products[0]
+   add(canvas,'h2',p.firm+' · '+key)
+   note('Monthly counts shared across recall events for this model. The trigger is the baseline plus the threshold. Counts must exceed it.')
+   const audit=table(['Month','Code reports','Firm reports','Model reports','Model baseline','Trigger','Model signal'])
+   for(const [j,m] of [...p.months.entries()].reverse()){
+    const tr=add(audit,'tr'),s=m.scores[2]
+    for(const v of [m.month,study.devices[p.code].counts[j+6],productPanel.counts[p.firm][j+6],productPanel.counts[key][j+6],s?s.base:'—',s?fmt(s.base+s.threshold):'—',s?(m.flags[2]?'Up':'No flag'):'Insufficient'])cell(tr,v)
+   }
+  }
+  output=[['event','code','manufacturer','model','month','available','first_notice','announced','window_days','before_notice_in_window','before_announcement_in_window','level','reports','median','threshold','upward','FDA','source_url']]
+  for(const p of products)p.months.forEach((m,j)=>m.scores.forEach((s,i)=>{
+   const counts=[study.devices[p.code].counts,productPanel.counts[p.firm],productPanel.counts[p.model]][i]
+   output.push([p.id,p.code,p.firm,p.model,m.month,iso(m.cutoff),p.date,p.announcement,days,m.near,m.ann,['code','manufacturer','model'][i],counts[j+6],s?.base??'',s?.threshold??'',m.flags[i]??'unavailable',recallURL(p.record),p.url])
+  }))
+ }
  function recallStudy(){
   const lag=Number(el('lag').value),days=Number(el('horizon').value),code=el('cohort').value
   const all=replay(study,lag,days),sample=all.filter(x=>!code||x.code===code)
@@ -726,6 +834,7 @@ function researchApp(){
   if(view==='atlas')atlas(observations(groups,period.value))
   if(view==='taxonomy')dictionary(observations(groups))
   if(view==='signals')signals()
+  if(view==='models')modelStudy()
   if(view==='recalls')recallStudy()
   exportButton.disabled=output.length<2
  }
@@ -763,8 +872,16 @@ function researchApp(){
   el('eyebrow').textContent='Device Watch   /   Research tools'
   el('researchTitle').textContent=views[view][0]
   el('intro').textContent=views[view][1]
-  for(const [control,target] of [['family','atlas'],['window','atlas'],['direction','signals'],['cohort','recalls'],['lag','recalls'],['horizon','recalls'],['query','taxonomy']])el(control+'Control').hidden=view!==target
+  for(const [control,target] of [['family','atlas'],['window','atlas'],['direction','signals'],['product','models'],['cohort','recalls'],['lag','recalls'],['horizon','recalls'],['query','taxonomy']])el(control+'Control').hidden=view!==target&&!(view==='models'&&['lag','horizon'].includes(control))
   const expl=el('explanation');expl.replaceChildren()
+  if(view==='models'){
+   add(expl,'h2','Model study · openFDA '+productPanel.release)
+   add(expl,'p','We filter device reports by FDA code and manufacturer name token, then by exact model number from recall descriptions. Aliases, missing fields and reports listing multiple devices can distort matches. No matches can also mean unrecorded identifiers.')
+   add(expl,'p','An upward flag exceeds the prior six-month median by more than the largest of 10 reports, 25% of the median or 4.4478 times the median absolute deviation. We model availability from month end using revised receipt counts. Historical publication times are unknown.')
+   add(expl,'p','We added 11 initiation dates from recall descriptions naming the same pumps or ventilators, excluding a battery accessory. Only the original four have verified announcement dates. This selected sample cannot measure precision or false alarms. Multiple models count once per event. This retrospective screen cannot establish the cause of a recall or validate prediction.')
+   add(expl,'a','Full product-code comparison →').href='#recalls'
+   focus=null;draw();return
+  }
   if(view==='recalls'){
    add(expl,'h2','Study design and limitations')
    add(expl,'p','Retrospective analysis of revised data. The 30-day delay is a scenario, not proof of when reports became available. The comparison cannot establish that a particular defect was detected or that future recalls can be predicted.')
@@ -797,7 +914,7 @@ function researchApp(){
  window.addEventListener('hashchange',route)
  window.addEventListener('resize',connect)
  updateMonths();route()
- catalogReady.then(()=>{if(views[view]&&view!=='recalls')more()})
+ catalogReady.then(()=>{if(views[view]&&view!=='recalls'&&view!=='models')more()})
 }
 if(typeof window!=='undefined'&&document.querySelectorAll)researchApp()
 </script></body></html>
