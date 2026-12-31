@@ -1,0 +1,314 @@
+{
+  "code": "FPA",
+  "name": "Set, Administration, Intravascular",
+  "scope": "Set, Administration, Intravascular",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 1566,
+        "Injury": 268,
+        "Death": 3,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Leak/Splash": 386,
+        "Fluid/Blood Leak": 322,
+        "Infusion or Flow Problem": 211,
+        "Detachment of Device or Device Component": 130,
+        "Material Twisted/Bent": 94,
+        "Complete Blockage": 90,
+        "Adverse Event Without Identified Device or Use Problem": 68,
+        "No Apparent Adverse Event": 52,
+        "Break": 50,
+        "Device Handling Problem": 50
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 1702,
+        "Injury": 368,
+        "Death": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Complete Blockage": 476,
+        "Leak/Splash": 346,
+        "Fluid/Blood Leak": 344,
+        "Infusion or Flow Problem": 325,
+        "Detachment of Device or Device Component": 257,
+        "Material Twisted/Bent": 203,
+        "Loss of or Failure to Bond": 69,
+        "Obstruction of Flow": 52,
+        "Premature Separation": 41,
+        "Material Deformation": 38
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 1643,
+        "Injury": 550,
+        "Other": 3,
+        "Death": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Complete Blockage": 513,
+        "Fluid/Blood Leak": 375,
+        "Infusion or Flow Problem": 346,
+        "Leak/Splash": 302,
+        "Detachment of Device or Device Component": 282,
+        "Material Twisted/Bent": 269,
+        "Loss of or Failure to Bond": 73,
+        "Air/Gas in Device": 65,
+        "Appropriate Device Problem Term/Code Not Available": 56,
+        "Break": 56
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2036.0
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 7438,
+        "Injury": 2214,
+        "Death": 6
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Loss of or Failure to Bond": 2529,
+        "Premature Separation": 2439,
+        "Leak/Splash": 1388,
+        "Adverse Event Without Identified Device or Use Problem": 1249,
+        "Material Twisted/Bent": 1239,
+        "Fluid/Blood Leak": 821,
+        "Use of Incorrect Control/Treatment Settings": 713,
+        "Detachment of Device or Device Component": 583,
+        "Complete Blockage": 343,
+        "Infusion or Flow Problem": 300
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 4642.7
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 13117,
+        "Injury": 8039,
+        "Other": 6,
+        "Death": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 5931,
+        "Loss of or Failure to Bond": 4345,
+        "Adverse Event Without Identified Device or Use Problem": 3549,
+        "Material Twisted/Bent": 2783,
+        "Use of Incorrect Control/Treatment Settings": 2012,
+        "Fluid/Blood Leak": 1699,
+        "Complete Blockage": 1368,
+        "Leak/Splash": 1038,
+        "Appropriate Device Problem Term/Code Not Available": 669,
+        "Partial Blockage": 660
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 11007.3
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 11372,
+        "Injury": 6817,
+        "Death": 4,
+        "Other": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 5399,
+        "Loss of or Failure to Bond": 3666,
+        "Adverse Event Without Identified Device or Use Problem": 3001,
+        "Material Twisted/Bent": 2373,
+        "Use of Incorrect Control/Treatment Settings": 1713,
+        "Complete Blockage": 1452,
+        "Fluid/Blood Leak": 1313,
+        "Leak/Splash": 969,
+        "Partial Blockage": 620,
+        "Appropriate Device Problem Term/Code Not Available": 559
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 16339.7
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 13993,
+        "Injury": 9889,
+        "Death": 312
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 7033,
+        "Adverse Event Without Identified Device or Use Problem": 6108,
+        "Loss of or Failure to Bond": 5851,
+        "Material Twisted/Bent": 2626,
+        "Complete Blockage": 2052,
+        "Use of Incorrect Control/Treatment Settings": 1760,
+        "Fluid/Blood Leak": 1206,
+        "Leak/Splash": 1138,
+        "Partial Blockage": 763,
+        "Detachment of Device or Device Component": 499
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 21185.0
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 19496,
+        "Injury": 9608,
+        "Death": 11,
+        "Other": 11
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 11428,
+        "Loss of or Failure to Bond": 10220,
+        "Adverse Event Without Identified Device or Use Problem": 4677,
+        "Material Twisted/Bent": 3104,
+        "Use of Incorrect Control/Treatment Settings": 2293,
+        "Fluid/Blood Leak": 2206,
+        "Complete Blockage": 2167,
+        "Partial Blockage": 1268,
+        "Leak/Splash": 1135,
+        "Appropriate Device Problem Term/Code Not Available": 546
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 23838.3
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 27670,
+        "Injury": 11727,
+        "Other": 33,
+        "Death": 25
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 14643,
+        "Loss of or Failure to Bond": 14046,
+        "Leak/Splash": 5408,
+        "Adverse Event Without Identified Device or Use Problem": 5047,
+        "Material Twisted/Bent": 3343,
+        "Use of Incorrect Control/Treatment Settings": 3297,
+        "Fluid/Blood Leak": 3050,
+        "Complete Blockage": 2388,
+        "Partial Blockage": 1716,
+        "Device Handling Problem": 882
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 30925.0
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 23766,
+        "Injury": 10486,
+        "Other": 35,
+        "Death": 25
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 15277,
+        "Loss of or Failure to Bond": 14781,
+        "Adverse Event Without Identified Device or Use Problem": 4728,
+        "Material Twisted/Bent": 3866,
+        "Complete Blockage": 2490,
+        "Fluid/Blood Leak": 2268,
+        "Use of Incorrect Control/Treatment Settings": 2148,
+        "Partial Blockage": 1738,
+        "Leak/Splash": 1443,
+        "Detachment of Device or Device Component": 872
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 34297.7
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 21599,
+        "Injury": 11342,
+        "Other": 28,
+        "Death": 14
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 13735,
+        "Loss of or Failure to Bond": 13361,
+        "Adverse Event Without Identified Device or Use Problem": 5445,
+        "Material Twisted/Bent": 3623,
+        "Complete Blockage": 2892,
+        "Fluid/Blood Leak": 2880,
+        "Use of Incorrect Control/Treatment Settings": 2483,
+        "Partial Blockage": 1616,
+        "Device Handling Problem": 686,
+        "Appropriate Device Problem Term/Code Not Available": 646
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 35583.3
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 20771,
+        "Injury": 11221,
+        "Other": 26,
+        "Death": 16
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Premature Separation": 11077,
+        "Loss of or Failure to Bond": 10881,
+        "Adverse Event Without Identified Device or Use Problem": 4968,
+        "Fluid/Blood Leak": 3906,
+        "Material Twisted/Bent": 3352,
+        "Complete Blockage": 2690,
+        "Use of Incorrect Control/Treatment Settings": 2571,
+        "Partial Blockage": 1608,
+        "Leak/Splash": 1332,
+        "Device Handling Problem": 834
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FPA+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 33109.7
+      }
+    }
+  ],
+  "specialty": "General Hospital"
+}
