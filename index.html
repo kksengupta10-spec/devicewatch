@@ -103,6 +103,49 @@ nav a{margin-left:10px}
 #heading{overflow-wrap:anywhere}
 #catalogStatus{font-size:14px;color:#735018}
 #catalogStatus:not(:empty){padding-top:12px}
+.sections{display:flex;gap:clamp(11px,3vw,34px);border-bottom:1px solid var(--rule)}
+.sections a{padding:16px 0 13px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent}
+.sections a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
+#research{margin-bottom:38px}
+#research .hero{flex-wrap:wrap;padding-top:26px}
+#research .hero p{max-width:780px}
+#research button,#research select,#research input{font:inherit;border:1px solid #acc0c6;border-radius:4px;color:var(--ink);background:white;padding:8px 11px;max-width:100%}
+#research button:hover,#research button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#e9f6f3}
+#research #extract{background:var(--accent);color:white;border:0;font-size:14px}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:17px 0;font-size:13px}
+.tools label:not([hidden]){display:flex;gap:8px;align-items:center;max-width:100%}
+.tools select{min-width:0}
+#coverage{margin-right:auto;color:var(--muted)}
+#research h2{margin:18px 0 10px}
+#research .support,#explanation{font-size:14px;color:var(--muted)}
+#explanation{border-top:1px solid var(--rule);padding-top:16px;margin-top:22px}
+#explanation summary{color:var(--accent);font-weight:600;cursor:pointer}
+#explanation p{margin:10px 0}
+.network{isolation:isolate;position:relative;display:grid;grid-template-columns:29% 23% 32%;justify-content:space-between;padding:20px;background:#f3f7f7;border-block:1px solid var(--rule);font-size:14px}
+.network>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.stack{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0}
+.stack .kicker{margin-bottom:5px}
+#research .node{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;line-height:1.3;overflow-wrap:anywhere;min-height:40px}
+.node b{font-weight:600;color:#31566a;white-space:nowrap}
+.hub{background:#103848;color:white;padding:18px 10px;text-align:center;align-self:center;overflow-wrap:anywhere;border-radius:4px}
+.hub b{display:block;font:normal 26px Georgia,serif}
+.hub span{font-size:12px;color:#c0eae4}
+.scroller{overflow:auto;max-width:100%}
+#research table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+#research th,#research td{padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+#research th{background:var(--wash);font-size:12px;color:var(--muted);white-space:nowrap}
+#research td.num{text-align:right;white-space:nowrap}
+#research td button{border:0;text-decoration:underline;text-underline-offset:3px;color:var(--accent);padding:3px 0;text-align:left}
+#research tr:hover td{background:#f5faf9}
+#research td svg{display:block}
+#research .flag{color:#953d0f;font-weight:bold}
+#research .notice{padding:16px;background:var(--wash);border-left:3px solid var(--accent);margin:4px 0 15px}
+#research .notice strong{color:var(--ink)}
+#research .detail{margin:15px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+#research .detail button{padding:4px 9px}
+#research .empty{padding:28px 0}
+@media(max-width:800px){.network{font-size:13px;padding:13px 8px;grid-template-columns:31% 22% 34%}.hub{padding:12px 4px}.hub b{font-size:21px}#research .node{padding:7px;gap:4px}#coverage{width:100%}}
+@media(max-width:580px){.sections{justify-content:space-between;gap:4px}.sections a{font-size:12px}.network{display:flex;flex-direction:column;gap:15px;padding:12px}.hub{order:-1;width:100%}.network>svg{display:none}.stack{display:grid;grid-template-columns:1fr 1fr}.stack .kicker{grid-column:1/-1}#research .node{display:block;font-size:13px;width:100%}.node b{display:block;margin-top:4px}#research td,#research th{padding:9px 6px}#research .hero{padding-top:18px}.tools{gap:8px}#research table{font-size:13px}}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="31" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path stroke="#78d6bb" stroke-width="3.5" d="M3 24V13m8 11V5m8 19V10m8 14V2"/></svg>Device Watch</div><div class="picker">
@@ -115,7 +158,20 @@ nav a{margin-left:10px}
 <div id="menu" hidden><div id="options" role="listbox" aria-label="Medical devices"></div><div id="deviceCount" role="status"></div></div>
 </div></div><a href="#method">Data &amp; methods ↓</a></nav></header>
 <main class="wrap"><div id="catalogStatus" role="status"></div>
-<div class="hero row"><div><div class="kicker">FDA product code &nbsp; <span id="code"></span></div>
+<div class="sections" aria-label="Dashboard views" role="navigation">
+<a href="#explorer">Device explorer</a><a href="#atlas">Failure Atlas</a><a href="#taxonomy">Taxonomy</a><a href="#signals">Signals</a>
+</div>
+<div id="research" hidden>
+<div class="hero row"><div><div class="kicker" id="eyebrow"></div><h1 id="researchTitle"></h1><p id="intro"></p></div><button id="extract">Export CSV ↓</button></div>
+<div class="tools"><span id="coverage" role="status"></span><button id="more" hidden>Load more devices</button>
+<label id="familyControl">Discipline <select id="family"></select></label>
+<label id="windowControl">Period <select id="window"></select></label>
+<label id="queryControl">Find <input id="researchQuery" type="search" placeholder="Problem label or discipline"></label>
+<label id="directionControl">Show <select id="direction"><option value="flagged">Flagged months</option><option value="rise">Increases</option><option value="fall">Decreases</option><option value="all">All evaluated months</option></select></label></div>
+<div id="findings"></div>
+<div id="explanation"></div>
+</div>
+<div id="explorer"><div class="hero row"><div><div class="kicker">FDA product code &nbsp; <span id="code"></span></div>
 <h1 id="heading"></h1><p>Adverse event reports received by the FDA</p><p id="scope"></p></div>
 <button id="save"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Download CSV</button></div>
 <div class="overview">
@@ -131,7 +187,7 @@ nav a{margin-left:10px}
 <div class="colhead row"><span>Problem label</span><span>Reports</span></div>
 <div id="labels"></div>
 <div class="row notes"><small id="matches" role="status"></small><a id="problems">FDA problem data ↗</a></div></section>
-</main>
+</div></main>
 <footer id="method"><div class="wrap"><h2>Data &amp; methods</h2><p id="source"></p>
 <p>Monthly counts include reports with a recorded event type for the selected FDA product code. Reports may involve multiple devices, so counts can overlap across categories. A report can list several problems. Bars compare each label with the most reported label that month. A missing label may fall outside the top ten.</p>
 <p>Reports can be incomplete, delayed or duplicated. These counts cannot establish causation or failure rates. Differences in device use and reporting mean counts cannot rank device safety.</p><a href="https://open.fda.gov/apis/device/event/">About openFDA device reports ↗</a><details style="margin-top:15px"><summary style="cursor:pointer">Cite this dashboard</summary><p id="citation"></p></details></div></footer>
@@ -340,7 +396,7 @@ function showProblems(r){
  }}
 const requested=typeof location==='undefined'?'LZG':new URLSearchParams(location.search).get('device')
 switchDevice(requested)
-if(typeof location!=='undefined'&&location.protocol.startsWith('http'))loadCatalog(requested)
+const catalogReady=typeof location!=='undefined'&&location.protocol.startsWith('http')?loadCatalog(requested):Promise.resolve()
 function moveMonth(event){
  const buttons=[...el('chart').children], current=buttons.indexOf(document.activeElement)
  if(current<0)return
@@ -359,4 +415,269 @@ el('save').onclick=()=>{
  const lines=['product_code,month,category,label,count']
  for(const r of rows)for(const k of ['events','problems'])for(const [label,n] of Object.entries(r[k]))lines.push([active.code,r.month,k,'"'+label.replaceAll('"','""')+'"',n].join(','))
  const a=document.createElement('a');a.download=active.code+'-'+active.updated+'.csv';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+// Research methods v1.0. Exact labels only. Never infer the cause of a report.
+const taxonomy={
+ 'Flow & delivery':['Failure to Infuse','Pumping Problem','Obstruction of Flow','Insufficient Flow or Under Infusion','Improper Flow or Infusion','Fluid/Blood Leak','Failure to Deflate'],
+ 'Sensing & measurement':['Device Sensing Problem','Failure to Sense','Calibration Problem','Failure to Calibrate','Incorrect Measurement','Failure to Recalibrate','Low Readings','High Readings','Incorrect, Inadequate or Imprecise Result or Readings','Unable to Obtain Readings','Failure to Analyze Signal','Sensing Intermittently','Imprecise or Erratic Results'],
+ 'Mechanical':['Break','Mechanical Problem','Unintended Movement','Device Dislodged or Dislocated','Fracture','Loosening of Implant Not Related to Bone-Ingrowth','Activation, Positioning or Separation Problem','Unstable','Detachment of Device or Device Component','Migration'],
+ 'Materials':['Corroded','Loss of or Failure to Bond','Material Twisted/Bent','Naturally Worn','Degraded','Crack','Material Erosion','Material Integrity Problem'],
+ 'Electrical & power':['Electrical /Electronic Property Problem','Circuit Failure','Battery Problem','Failure to Run on Battery','Failure to Power Up','Power Problem','Failure to Charge','Loose or Intermittent Connection'],
+ 'Software & data':['Program or Algorithm Execution Problem','Computer Software Problem','Computer System Security Problem','Delayed Program or Algorithm Execution','Data Problem','Application Program Freezes or Fails to Launch'],
+ 'Alarms & interfaces':['Device Alarm System','Display or Visual Feedback Problem','Image Display Error/Artifact','Key or Button Unresponsive/not Working','Defective Alarm','Erratic or Intermittent Display','No Audible Alarm'],
+ 'Use & handling':['Difficult to Insert','Patient Device Interaction Problem','Use of Device Problem'],
+ 'Sterility & packaging':['Contamination','Tear, Rip or Hole in Device Packaging','Delivered as Unsterile Product','Device Contaminated During Manufacture or Shipping'],
+ 'Biocompatibility':['Device Appears to Trigger Rejection','Patient-Device Incompatibility','Osseointegration Problem','Loss of Osseointegration'],
+ 'Insufficient information':['Adverse Event Without Identified Device or Use Problem','No Apparent Adverse Event','Insufficient Device Problem Information']
+}
+const mapping=new Map(Object.entries(taxonomy).flatMap(([group,labels])=>labels.map(label=>[label,group])))
+function classifyLabel(label){return mapping.get(label)||'Unmapped'}
+function median(v){
+ const a=[...v].sort((x,y)=>x-y),m=Math.floor(a.length/2)
+ return a.length%2?a[m]:(a[m-1]+a[m])/2
+}
+function signalsFor(d){
+ const result=[]
+ for(let i=6;i<d.rows.length;i++){
+  const window=d.rows.slice(i-6,i+1)
+  const dates=window.map(r=>Date.parse(r.month+'-01T00:00:00Z'))
+  if(dates.some((t,j)=>!Number.isFinite(t)||(j&&(t-dates[j-1]<28*86400000||t-dates[j-1]>31*86400000))))continue
+  const series=window.map(r=>sum(r))
+  if(series.some(n=>!Number.isSafeInteger(n)||n<=0))continue
+  const actual=series[6],past=series.slice(0,6),base=median(past)
+  const mad=median(past.map(n=>Math.abs(n-base)))
+  const threshold=Math.max(10,base*.25,3*1.4826*mad)
+  const delta=actual-base
+  result.push({d,r:window[6],series,base,actual,delta,mad,threshold,flag:Math.abs(delta)>threshold})
+ }
+ return result
+}
+function observations(groups,month){
+ return groups.flatMap(d=>d.rows.filter(r=>!month||r.month===month).flatMap(r=>
+ Object.entries(r.problems).map(([label,n])=>({d,r,label,n,group:classifyLabel(label)}))))
+}
+function ranked(items,field){
+ const counts=new Map()
+ for(const item of items)counts.set(item[field],(counts.get(item[field])||0)+item.n)
+ return [...counts].sort((a,b)=>b[1]-a[1])
+}
+function researchApp(){
+ const views={
+  atlas:['Failure Atlas','Explore links between devices and reported problems. Select a device or label to inspect the underlying counts.'],
+  taxonomy:['Engineering taxonomy','See how the atlas assigns FDA problem labels to engineering disciplines. Search a term to audit its classification.'],
+  signals:['Reporting signals','Explore unusual increases and decreases in monthly report volume. These are research leads, not safety alerts.']
+ }
+ const nav=[...document.querySelectorAll('.sections a')]
+ const family=el('family'),period=el('window'),direction=el('direction'),query=el('researchQuery')
+ const canvas=el('findings'),exportButton=el('extract'),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})
+ const groups=[...devices],bad=new Set()
+ let view='',focus=null,output=[],busy=false,graph=null
+ const option=(parent,text,value)=>{add(parent,'option',text).value=value}
+ for(const k of [...Object.keys(taxonomy),'Unmapped'])option(family,k,k)
+ function updateMonths(){
+  const previous=period.value
+  period.replaceChildren()
+  option(period,'All available months','')
+  for(const m of [...new Set(groups.flatMap(d=>d.rows.map(r=>r.month)))].sort().reverse())option(period,date({month:m}),m)
+  if([...period.options].some(o=>o.value===previous))period.value=previous
+ }
+ function button(parent,name,click){
+  const b=add(parent,'button',name);b.onclick=click;return b
+ }
+ function note(text,kind='support'){const p=add(canvas,'p',text);p.className=kind;return p}
+ function table(headers){
+  const wrap=add(canvas,'div');wrap.className='scroller';wrap.tabIndex=0
+  const t=add(wrap,'table'),tr=add(add(t,'thead'),'tr')
+  for(const h of headers)add(tr,'th',h).scope='col'
+  return add(t,'tbody')
+ }
+ function cell(tr,v){return add(tr,'td',String(v))}
+ function num(tr,n){const c=cell(tr,fmt(n));c.className='num';return c}
+ function inspect(d,r){
+  const url=new URL(location.href)
+  url.searchParams.set('device',d.code);url.hash='explorer'
+  history.replaceState(null,'',url)
+  switchDevice(d.code);select(r);route()
+  el('heading').scrollIntoView({block:'start'})
+ }
+ function illustration(name,attrs){
+  const n=document.createElementNS('http://www.w3.org/2000/svg',name)
+  for(const [key,val] of Object.entries(attrs))n.setAttribute(key,val)
+  return n
+ }
+ function connect(){
+  if(!graph||!graph.root.isConnected)return
+  const {root,svg,hub,nodes}=graph
+  svg.replaceChildren()
+  const bounds=root.getBoundingClientRect(),mid=hub.getBoundingClientRect()
+  for(const [item,side,weight] of nodes){
+   const rect=item.getBoundingClientRect(),x=(side?rect.left:rect.right)-bounds.left,y=rect.top+rect.height/2-bounds.top
+   const tx=(side?mid.right:mid.left)-bounds.left,ty=mid.top+mid.height/2-bounds.top
+   svg.append(illustration('path',{d:'M'+x+' '+y+' C'+(x+tx)/2+' '+y+' '+(x+tx)/2+' '+ty+' '+tx+' '+ty,fill:'none',stroke:side?'#319989':'#537e99','stroke-opacity':.64,'stroke-width':1+14*Math.sqrt(weight)}))
+  }
+ }
+ function atlas(items){
+  const subset=items.filter(x=>x.group===family.value)
+  const total=subset.reduce((s,x)=>s+x.n,0)
+  note('Counts are label mentions in monthly top-ten lists. One report can contribute more than once. Unlisted labels are unknown.','notice')
+  const filtered=focus?subset.filter(x=>x[focus.key]===focus.value):subset
+  output=[['code','device','release','month','discipline','problem','mentions','source'],...filtered.map(x=>[x.d.code,x.d.name,x.d.updated,x.r.month,x.group,x.label,x.n,x.r.problemsURL])]
+  if(!subset.length){note('No top-ten labels matched this discipline and period. Try another selection.','empty');return}
+  const root=add(canvas,'div');root.className='network'
+  const svg=illustration('svg',{'aria-hidden':'true'});root.append(svg)
+  const left=add(root,'div'),hub=add(root,'div'),right=add(root,'div')
+  left.className=right.className='stack';hub.className='hub'
+  add(hub,'div',family.value);add(hub,'b',fmt(total));add(hub,'span','total mentions')
+  const nodes=[]
+  function side(parent,key,heading,which){
+   const pairs=ranked(focus&&focus.key!==key?filtered:subset,key)
+   add(parent,'div',heading+' · '+pairs.length).className='kicker'
+   for(const [value,n] of pairs.slice(0,8)){
+    const b=button(parent,'',()=>{
+     focus=focus&&focus.key===key&&focus.value===value?null:{key,value}
+     draw()
+     el('drill').scrollIntoView({block:'nearest'})
+    })
+    b.className='node'
+    b.setAttribute('aria-pressed',!!focus&&focus.key===key&&focus.value===value)
+    add(b,'span',which?value:value.name+' · '+value.code);add(b,'b',fmt(n))
+    nodes.push([b,which,n/total])
+   }
+  }
+  side(left,'d','Devices',false);side(right,'label','Problem labels',true)
+  graph={root,svg,hub,nodes};requestAnimationFrame(connect)
+  note('Up to eight entries per side. Thicker lines indicate more mentions. Selecting a node filters the opposite side, table and CSV.')
+  const detail=add(canvas,'div');detail.id='drill';detail.className='detail'
+  add(detail,'strong',focus?(focus.key==='d'?focus.value.name:focus.value):'All device and label pairs')
+  if(focus)button(detail,'Clear selection',()=>{focus=null;draw()})
+  const pairs=new Map()
+  for(const x of filtered){
+   const k=x.d.code+'|'+x.label
+   if(!pairs.has(k))pairs.set(k,{...x,n:0,months:0,peak:-1})
+   const p=pairs.get(k);p.n+=x.n;p.months++
+   if(x.n>p.peak){p.peak=x.n;p.r=x.r}
+  }
+  const body=table(['Device','Problem label','Mentions','Months listed','Peak month ↗'])
+  for(const x of [...pairs.values()].sort((a,b)=>b.n-a.n)){
+   const tr=add(body,'tr');cell(tr,x.d.name);cell(tr,x.label);num(tr,x.n);num(tr,x.months)
+   button(cell(tr,''),x.r.month+' ('+fmt(x.peak)+')',()=>inspect(x.d,x.r))
+  }
+ }
+ function dictionary(items){
+  const counts=ranked(items,'label'),labels=new Map(counts)
+  const unassigned=counts.filter(([label])=>!mapping.has(label)).length
+  note((counts.length-unassigned)+' of '+counts.length+' observed labels have a rule, including nonspecific terms. '+unassigned+' remain unmapped.','notice')
+  const rows=[...new Set([...mapping.keys(),...labels.keys()])].map(l=>[l,classifyLabel(l),labels.get(l)])
+   .filter(([l,g])=>(l+' '+g).toLowerCase().includes(query.value.trim().toLowerCase()))
+   .sort((a,b)=>a[1].localeCompare(b[1])||a[0].localeCompare(b[0]))
+  output=[['version','FDA problem','group','observed mentions'],...rows.map(([l,g,n])=>['1.0',l,g,n??'']) ]
+  if(!rows.length){note('No matching labels. Try a shorter term.','empty');return}
+  const body=table(['FDA problem label','Assigned group','Mentions','Explore'])
+  for(const [label,g,n] of rows){
+   const tr=add(body,'tr');cell(tr,label);cell(tr,g)
+   if(n===undefined)cell(tr,'Not listed')
+   else num(tr,n)
+   const target=cell(tr,'')
+   if(n)button(target,'View links →',()=>{family.value=g;period.value='';focus={key:'label',value:label};location.hash='atlas'})
+  }
+ }
+ function spark(parent,s){
+  const chart=illustration('svg',{width:102,height:36,role:'img','aria-label':'Report counts in order: '+s.series.join(', ')})
+  const top=Math.max(...s.series)
+  s.series.forEach((n,i)=>{
+   const h=30*n/top
+   chart.append(illustration('rect',{x:i*14,y:33-h,width:10,height:h,fill:i===6?(s.flag?'#b15116':'#006d61'):'#8faab6'}))
+  })
+  parent.append(chart)
+ }
+ function signals(){
+  const all=groups.flatMap(signalsFor)
+  const hits=all.filter(s=>s.flag)
+  note(hits.length+' of '+all.length+' evaluated device-months crossed the screening threshold. Each bar sequence ends at the month under review.','notice')
+  const visible=all.filter(s=>direction.value==='all'||s.flag&&(direction.value==='flagged'||(direction.value==='rise'?s.delta>0:s.delta<0)))
+   .sort((a,b)=>Math.abs(b.delta/b.base)-Math.abs(a.delta/a.base))
+  output=[['code','device','release','month','observed','prior_six_month_median','median_absolute_deviation','absolute_change_threshold','change','flagged','source'],...visible.map(s=>[s.d.code,s.d.name,s.d.updated,s.r.month,s.actual,s.base,s.mad,s.threshold,s.delta,s.flag,s.r.eventsURL])]
+  if(!visible.length){note('No months matched this filter. Select all evaluated months to review the baseline.','empty');return}
+  const body=table(['Device','Month ↗','7 months','Reports','Baseline','Change','Review'])
+  for(const s of visible){
+   const tr=add(body,'tr');cell(tr,s.d.name+' · '+s.d.code)
+   button(cell(tr,''),s.r.month,()=>inspect(s.d,s.r))
+   spark(cell(tr,''),s);num(tr,s.actual);num(tr,s.base)
+   const pct=cell(tr,(s.delta>0?'+':'')+fmt(s.delta/s.base*100)+'%');if(s.flag)pct.className='flag'
+   const details=add(cell(tr,''),'details')
+   add(details,'summary',s.flag?'Flagged':'In range')
+   add(details,'p','Prior six counts: '+s.series.slice(0,6).join(', ')+'. Median absolute deviation: '+fmt(s.mad)+'. Change of '+fmt(Math.abs(s.delta))+' reports '+(s.flag?'exceeded':'did not exceed')+' the threshold of '+fmt(s.threshold)+'.')
+   const link=add(details,'a','FDA source ↗');link.href=s.r.eventsURL
+  }
+ }
+ function draw(){
+  if(!views[view])return
+  graph=null
+  canvas.replaceChildren()
+  const dates=groups.flatMap(d=>d.rows.map(r=>r.month)).sort()
+  el('coverage').textContent=groups.length+' of '+listing.size+' devices · '+dates[0]+' – '+dates.at(-1)+(busy?' · Loading…':'')+(bad.size?' · Unavailable: '+[...bad].join(', '):'')
+  el('more').hidden=busy||groups.length+bad.size>=listing.size
+  if(view==='atlas')atlas(observations(groups,period.value))
+  if(view==='taxonomy')dictionary(observations(groups))
+  if(view==='signals')signals()
+  exportButton.disabled=output.length<2
+ }
+ async function more(){
+  if(busy)return
+  const batch=[...catalog].filter(([k])=>!groups.some(d=>d.code===k)&&!bad.has(k)).slice(0,20)
+  if(!batch.length){draw();return}
+  busy=true;draw()
+  async function worker(){
+   while(batch.length){
+    const [k,meta]=batch.shift()
+    try{
+     const d=devices.find(x=>x.code===k)||await readJSON('catalog/'+k+'.json?v='+meta.updated)
+     if(d.code!==k||d.rows.length!==12||!d.rows.every(r=>['events','problems'].every(key=>r[key+'URL'].startsWith('https://api.fda.gov/device/event.json?'))))throw Error('Invalid source')
+     if(!devices.some(x=>x.code===k))devices.push(d)
+     groups.push(devices.find(x=>x.code===k))
+    }catch{bad.add(k)}
+   }
+  }
+  await Promise.all([worker(),worker(),worker()])
+  busy=false;updateMonths();draw()
+ }
+ function route(){
+  view=location.hash.slice(1)
+  if(view==='method'&&el('explorer').hidden){view=nav.find(a=>a.getAttribute('aria-current')==='page')?.hash.slice(1)||'explorer';return}
+  if(!Object.hasOwn(views,view))view='explorer'
+  const exploring=view==='explorer'
+  el('explorer').hidden=!exploring
+  el('research').hidden=exploring
+  document.querySelector('.picker').style.display=exploring?'':'none'
+  for(const a of nav)a.setAttribute('aria-current',a.hash==='#'+view?'page':'false')
+  document.title=(exploring?active.name:views[view][0])+' | Device Watch'
+  if(location.hash!=='#method')window.scrollTo(0,0)
+  if(exploring)return
+  el('eyebrow').textContent='Device Watch   /   Research tools'
+  el('researchTitle').textContent=views[view][0]
+  el('intro').textContent=views[view][1]
+  for(const [control,target] of [['family','atlas'],['window','atlas'],['direction','signals'],['query','taxonomy']])el(control+'Control').hidden=view!==target
+  const expl=el('explanation');expl.replaceChildren()
+  add(expl,'p',view==='signals'?'A flag indicates a change in reporting volume. Delayed submissions, duplicates and changes in use can shift counts. This screen does not estimate risk or predict recalls.':'The taxonomy describes reported problems, not verified engineering causes. Missing from a monthly top-ten list does not mean zero reports.')
+  const details=add(expl,'details');add(details,'summary','How this works · v1.0')
+  add(details,'p',view==='signals'?'Each test uses the median of the previous six consecutive months. Flag an absolute change strictly greater than the largest of 10 reports, 25% of the median, or 3 × 1.4826 × median absolute deviation. The first six months provide baseline data only. Missing or nonpositive counts skip a window. This exploratory rule is not clinically validated and does not adjust for seasonality or multiple testing.':'Each observed FDA label maps by exact text to one project-defined group. Ambiguous terms stay unmapped. Nonspecific codes are separated from failure mechanisms. Counts sum label mentions, including repeats across months and overlaps across devices. The mapping has not been independently validated.')
+  add(details,'p','Each device contributes its own available 12-month window. Release dates can differ. CSV files include data for the loaded devices only.')
+  if(view!=='atlas')focus=null
+  draw()
+  if(groups.length===1+data.others.length)more()
+ }
+ exportButton.onclick=()=>{
+  const quote=v=>{let s=String(v);if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+  const csv=output.map(row=>row.map(quote).join(',')).join('\r\n')
+  const a=document.createElement('a');a.download='device-watch-'+view+'.csv'
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+ family.onchange=period.onchange=()=>{focus=null;draw()}
+ query.oninput=direction.onchange=draw
+ el('more').onclick=more
+ window.addEventListener('hashchange',route)
+ window.addEventListener('resize',connect)
+ updateMonths();route()
+ catalogReady.then(()=>{if(views[view])more()})
+}
+if(typeof window!=='undefined'&&document.querySelectorAll)researchApp()
 </script></body></html>
