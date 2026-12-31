@@ -1,0 +1,290 @@
+{
+  "code": "MDS",
+  "name": "Sensor, Glucose, Invasive",
+  "scope": "Sensor, Glucose, Invasive",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 228,
+        "Injury": 13
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 188,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 33,
+        "Calibration Problem": 12,
+        "Data Problem": 11,
+        "Computer Software Problem": 7,
+        "Battery Problem": 6,
+        "Device Alarm System": 4,
+        "Display or Visual Feedback Problem": 2,
+        "Break": 1,
+        "Communication or Transmission Problem": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 172,
+        "Injury": 17,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 118,
+        "Data Problem": 38,
+        "Computer Software Problem": 29,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 26,
+        "Battery Problem": 6,
+        "Device Alarm System": 3,
+        "Display or Visual Feedback Problem": 2,
+        "Adverse Event Without Identified Device or Use Problem": 1,
+        "Calibration Problem": 1,
+        "Low Readings": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 214,
+        "Injury": 6
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 176,
+        "Data Problem": 22,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 10,
+        "Battery Problem": 9,
+        "Calibration Problem": 7,
+        "Computer Software Problem": 2,
+        "Device Alarm System": 2,
+        "Display or Visual Feedback Problem": 2,
+        "Break": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 217.0
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 295,
+        "Injury": 8
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 228,
+        "Battery Problem": 30,
+        "Data Problem": 26,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 19,
+        "Display or Visual Feedback Problem": 15,
+        "Calibration Problem": 5,
+        "Device Alarm System": 4,
+        "Computer Software Problem": 3,
+        "Application Network Problem": 1,
+        "Appropriate Device Problem Term/Code Not Available": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 237.7
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 241,
+        "Injury": 11
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 187,
+        "Data Problem": 30,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 24,
+        "Computer Software Problem": 7,
+        "Battery Problem": 6,
+        "Calibration Problem": 6,
+        "Appropriate Device Problem Term/Code Not Available": 3,
+        "Display or Visual Feedback Problem": 3,
+        "Application Network Problem": 2,
+        "Device Alarm System": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 258.3
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 177,
+        "Injury": 13
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 138,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 20,
+        "Data Problem": 18,
+        "Computer Software Problem": 7,
+        "Battery Problem": 5,
+        "Calibration Problem": 4,
+        "Device Alarm System": 4,
+        "Display or Visual Feedback Problem": 3,
+        "Adverse Event Without Identified Device or Use Problem": 2,
+        "Appropriate Device Problem Term/Code Not Available": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 248.3
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 139,
+        "Injury": 6
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 115,
+        "Data Problem": 15,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 14,
+        "Break": 1,
+        "Calibration Problem": 1,
+        "Communication or Transmission Problem": 1,
+        "Device Alarm System": 1,
+        "Material Integrity Problem": 1,
+        "Material Twisted/Bent": 1,
+        "Unauthorized Access to Computer System": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 195.7
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 188,
+        "Injury": 3
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 139,
+        "Data Problem": 30,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 13,
+        "Battery Problem": 8,
+        "Calibration Problem": 5,
+        "Computer Software Problem": 2,
+        "Device Alarm System": 1,
+        "Material Integrity Problem": 1,
+        "Unauthorized Access to Computer System": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 175.3
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 148,
+        "Injury": 9
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 119,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 20,
+        "Data Problem": 13,
+        "Battery Problem": 3,
+        "Calibration Problem": 3,
+        "Device Alarm System": 2,
+        "Adverse Event Without Identified Device or Use Problem": 1,
+        "Unexpected Shutdown": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 164.3
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 157,
+        "Injury": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 120,
+        "Data Problem": 16,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 10,
+        "Detachment of Device or Device Component": 7,
+        "Computer Software Problem": 4,
+        "Calibration Problem": 3,
+        "Unauthorized Access to Computer System": 3,
+        "Battery Problem": 2,
+        "Activation Problem": 1,
+        "Break": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 169.7
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 155,
+        "Injury": 7
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 118,
+        "Data Problem": 24,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 10,
+        "Battery Problem": 6,
+        "Computer Software Problem": 4,
+        "Calibration Problem": 2,
+        "Activation Problem": 1,
+        "Break": 1,
+        "Device Alarm System": 1,
+        "Difficult to Remove": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 160.0
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 167,
+        "Injury": 7
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Wireless Communication Problem": 133,
+        "Data Problem": 25,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 12,
+        "Battery Problem": 3,
+        "Calibration Problem": 2,
+        "Delivered as Unsterile Product": 2,
+        "Break": 1,
+        "Difficult to Remove": 1,
+        "Display or Visual Feedback Problem": 1,
+        "Moisture or Humidity Problem": 1
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:MDS+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 165.7
+      }
+    }
+  ],
+  "specialty": "Unknown"
+}
