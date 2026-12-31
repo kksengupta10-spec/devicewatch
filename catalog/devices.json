@@ -2,5 +2,10 @@
   "DQA": {
     "name": "Oximeter",
     "updated": "2026-12-09"
+  },
+  "DZE": {
+    "name": "Implant, Endosseous, Root-Form",
+    "updated": "2026-12-09",
+    "specialty": "Dental"
   }
 }
