@@ -12,5 +12,10 @@
     "name": "Set, Administration, Intravascular",
     "updated": "2026-12-09",
     "specialty": "General Hospital"
+  },
+  "MDS": {
+    "name": "Sensor, Glucose, Invasive",
+    "updated": "2026-12-09",
+    "specialty": "Unknown"
   }
 }
