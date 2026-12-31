@@ -1,0 +1,303 @@
+{
+  "code": "DZE",
+  "name": "Implant, Endosseous, Root-Form",
+  "scope": "Implant, Endosseous, Root-Form",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Injury": 71792,
+        "Malfunction": 238,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 50557,
+        "Loss of Osseointegration": 15392,
+        "Adverse Event Without Identified Device or Use Problem": 2041,
+        "Osseointegration Problem": 1978,
+        "Fracture": 1069,
+        "Use of Device Problem": 589,
+        "Difficult to Insert": 242,
+        "Migration": 173,
+        "Patient Device Interaction Problem": 94,
+        "Loosening of Implant Not Related to Bone-Ingrowth": 80
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Injury": 61095,
+        "Malfunction": 212
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 41656,
+        "Loss of Osseointegration": 13586,
+        "Osseointegration Problem": 3418,
+        "Adverse Event Without Identified Device or Use Problem": 1380,
+        "Fracture": 877,
+        "Use of Device Problem": 320,
+        "Patient Device Interaction Problem": 259,
+        "Difficult to Insert": 151,
+        "Migration": 125,
+        "Positioning Failure": 66
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Injury": 63634,
+        "Malfunction": 162
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 42228,
+        "Loss of Osseointegration": 14209,
+        "Osseointegration Problem": 4344,
+        "Adverse Event Without Identified Device or Use Problem": 1448,
+        "Fracture": 905,
+        "Use of Device Problem": 552,
+        "Patient Device Interaction Problem": 330,
+        "Migration": 153,
+        "Difficult to Insert": 149,
+        "Separation Failure": 62
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 65711.3
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Injury": 62920,
+        "Malfunction": 153
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 41441,
+        "Loss of Osseointegration": 15457,
+        "Osseointegration Problem": 2422,
+        "Adverse Event Without Identified Device or Use Problem": 1891,
+        "Fracture": 1007,
+        "Use of Device Problem": 350,
+        "Difficult to Insert": 205,
+        "Migration": 136,
+        "Loosening of Implant Not Related to Bone-Ingrowth": 74,
+        "Separation Failure": 65
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 62725.3
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Injury": 63454,
+        "Malfunction": 128
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 42481,
+        "Loss of Osseointegration": 15155,
+        "Adverse Event Without Identified Device or Use Problem": 1945,
+        "Osseointegration Problem": 1915,
+        "Fracture": 986,
+        "Use of Device Problem": 634,
+        "Difficult to Insert": 214,
+        "Migration": 172,
+        "Patient Device Interaction Problem": 150,
+        "Positioning Failure": 112
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 63483.7
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Injury": 61126,
+        "Malfunction": 140,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 41034,
+        "Loss of Osseointegration": 13821,
+        "Osseointegration Problem": 2777,
+        "Adverse Event Without Identified Device or Use Problem": 1777,
+        "Fracture": 834,
+        "Use of Device Problem": 528,
+        "Patient Device Interaction Problem": 416,
+        "Difficult to Insert": 234,
+        "Migration": 159,
+        "Positioning Failure": 66
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 62640.7
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Injury": 65687,
+        "Malfunction": 115,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 45978,
+        "Loss of Osseointegration": 14359,
+        "Osseointegration Problem": 1714,
+        "Adverse Event Without Identified Device or Use Problem": 1651,
+        "Fracture": 918,
+        "Use of Device Problem": 661,
+        "Difficult to Insert": 260,
+        "Patient Device Interaction Problem": 210,
+        "Migration": 121,
+        "Loosening of Implant Not Related to Bone-Ingrowth": 76
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 63550.7
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Injury": 73250,
+        "Malfunction": 76,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 47647,
+        "Loss of Osseointegration": 17370,
+        "Osseointegration Problem": 4448,
+        "Adverse Event Without Identified Device or Use Problem": 2006,
+        "Fracture": 975,
+        "Use of Device Problem": 340,
+        "Difficult to Insert": 261,
+        "Patient Device Interaction Problem": 238,
+        "Migration": 178,
+        "Separation Failure": 61
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 66799.0
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Injury": 59665,
+        "Malfunction": 47,
+        "Other": 15
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 40418,
+        "Loss of Osseointegration": 14102,
+        "Adverse Event Without Identified Device or Use Problem": 1787,
+        "Osseointegration Problem": 1636,
+        "Fracture": 770,
+        "Use of Device Problem": 570,
+        "Difficult to Insert": 203,
+        "Migration": 107,
+        "Patient Device Interaction Problem": 64,
+        "Positioning Failure": 49
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 66285.7
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Injury": 60658,
+        "Malfunction": 45,
+        "Other": 26,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 40357,
+        "Loss of Osseointegration": 15248,
+        "Osseointegration Problem": 1919,
+        "Adverse Event Without Identified Device or Use Problem": 1389,
+        "Fracture": 885,
+        "Use of Device Problem": 511,
+        "Difficult to Insert": 198,
+        "Migration": 121,
+        "Positioning Failure": 74,
+        "Separation Failure": 61
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 64594.7
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Injury": 57716,
+        "Malfunction": 53,
+        "Other": 13,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 35310,
+        "Loss of Osseointegration": 15296,
+        "Osseointegration Problem": 3692,
+        "Adverse Event Without Identified Device or Use Problem": 1661,
+        "Fracture": 940,
+        "Use of Device Problem": 436,
+        "Patient Device Interaction Problem": 403,
+        "Difficult to Insert": 210,
+        "Migration": 168,
+        "Positioning Failure": 112
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 59413.3
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Injury": 47286,
+        "Malfunction": 56,
+        "Other": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Osseointegrate": 25834,
+        "Loss of Osseointegration": 11603,
+        "Osseointegration Problem": 7125,
+        "Adverse Event Without Identified Device or Use Problem": 1014,
+        "Fracture": 937,
+        "Patient Device Interaction Problem": 786,
+        "Use of Device Problem": 442,
+        "Migration": 132,
+        "Difficult to Insert": 128,
+        "Loosening of Implant Not Related to Bone-Ingrowth": 73
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DZE+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 55286.3
+      }
+    }
+  ],
+  "specialty": "Dental"
+}
