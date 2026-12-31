@@ -155,6 +155,7 @@ nav a{margin-left:10px}
 #research .scroller{margin:12px 0}
 .sections{flex-wrap:wrap;row-gap:0}
 @media(max-width:640px){.backtest{grid-template-columns:1fr}.backtest>div{padding:9px 12px;display:grid;grid-template-columns:1fr auto;align-items:center}.backtest b{font-size:22px;grid-column:2;grid-row:1/3}.sections a{padding:10px 0}.sections{column-gap:10px;justify-content:flex-start}}
+#caseFilterControl,#caseFilter{max-width:100%;min-width:0} #caseFilter{width: min(310px,76vw)} #research td .caseLink{white-space:normal;min-width:150px;max-width:280px;background:transparent}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="31" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path stroke="#78d6bb" stroke-width="3.5" d="M3 24V13m8 11V5m8 19V10m8 14V2"/></svg>Device Watch</div><div class="picker">
@@ -168,7 +169,7 @@ nav a{margin-left:10px}
 </div></div><a href="#method">Data &amp; methods ↓</a></nav></header>
 <main class="wrap"><div id="catalogStatus" role="status"></div>
 <div class="sections" aria-label="Dashboard views" role="navigation">
-<a href="#explorer">Device explorer</a><a href="#atlas">Failure Atlas</a><a href="#taxonomy">Taxonomy</a><a href="#signals">Signals</a><a href="#recalls">Recalls</a><a href="#models">Models</a>
+<a href="#explorer">Device explorer</a><a href="#atlas">Failure Atlas</a><a href="#taxonomy">Taxonomy</a><a href="#signals">Signals</a><a href="#recalls">Recalls</a><a href="#models">Models</a><a href="#modes">Failure modes</a>
 </div>
 <div id="research" hidden>
 <div class="hero row"><div><div class="kicker" id="eyebrow"></div><h1 id="researchTitle"></h1><p id="intro"></p></div><button id="extract">Export CSV ↓</button></div>
@@ -176,6 +177,7 @@ nav a{margin-left:10px}
 <label id="familyControl">Discipline <select id="family"></select></label>
 <label id="windowControl">Period <select id="window"></select></label>
 <label id="queryControl">Find <input id="researchQuery" type="search" placeholder="Problem label or discipline"></label>
+<label id="caseFilterControl">Recall <select id="caseFilter"><option value="">All recalls</option></select></label>
 <label id="productControl">Model <select id="product"><option value="">All models</option></select></label>
 <label id="cohortControl">Device <select id="cohort"><option value="">All six codes</option></select></label>
 <label id="lagControl">Reporting delay <select id="lag"><option value="30">30 days</option><option value="0">None</option></select></label>
@@ -554,8 +556,41 @@ function pairedCases(products,level,ann=false){
  return result
 }
 
+const modeData={"labels":["Application Network Problem","Application Program Freezes or Fails to Launch","Battery Problem","Communication or Transmission Problem","Component Missing","Crack","Device Displays Incorrect Message","Device Sensing Problem","Difficult to Open or Close","Excess Flow or Over-Infusion","Failure to Deliver","Failure to Infuse","Failure to Run on Battery","Failure to Seal","Failure to Sense","False Alarm","Fluid/Blood Leak","Insufficient Flow or Under Infusion","Intermittent Communication Failure","Key or Button Unresponsive/not Working","Moisture Damage","Naturally Worn","No Device Output","No Display/Image","No Flow","Obstruction of Flow","Premature Discharge of Battery","Unexpected Shutdown","Wireless Communication Problem"],"series":{"BAXTER":[{"2":5,"9":10,"11":2,"14":23,"15":141,"16":2,"17":13,"23":25,"24":1},{"2":7,"4":1,"9":5,"11":2,"14":16,"15":89,"16":1,"17":7,"23":9},{"2":6,"6":1,"9":6,"11":3,"14":16,"15":96,"16":1,"17":10,"23":15,"25":1,"27":1},{"2":8,"4":2,"6":1,"7":1,"11":4,"14":18,"15":128,"17":21,"23":8,"27":3},{"2":5,"11":1,"14":30,"15":101,"17":14,"23":15},{"2":4,"6":1,"10":1,"14":34,"15":145,"16":1,"17":17,"23":17,"24":1},{"2":6,"6":1,"14":21,"15":96,"16":1,"17":10,"23":20,"24":1,"25":1},{"2":4,"6":1,"8":1,"11":3,"14":21,"15":143,"16":1,"17":13,"23":12,"27":7},{"2":6,"8":1,"9":6,"14":37,"15":106,"16":4,"17":1,"23":21,"27":11},{"2":2,"7":1,"9":1,"11":1,"14":44,"15":108,"16":2,"17":1,"23":25,"27":11},{"2":3,"4":1,"9":1,"12":1,"14":47,"15":129,"16":1,"23":30,"27":13},{"11":1,"14":60,"15":103,"17":4,"23":32,"24":1,"25":1,"27":10},{"2":1,"7":1,"9":1,"10":1,"11":4,"14":45,"15":93,"17":10,"23":25,"24":2,"27":3},{"6":1,"9":1,"10":2,"11":1,"14":54,"15":99,"16":2,"17":1,"23":26,"24":2,"27":5},{"9":1,"11":6,"14":60,"15":133,"16":1,"17":2,"23":45,"24":2,"25":1,"27":5},{"2":2,"7":2,"11":3,"14":70,"15":103,"23":48,"27":11},{"1":1,"2":1,"9":1,"11":4,"14":77,"15":83,"16":2,"23":42,"24":2,"27":7},{"2":2,"6":1,"10":2,"11":4,"14":47,"15":92,"17":2,"23":27,"24":3,"27":4},{"2":1,"7":2,"11":3,"12":1,"14":57,"15":85,"23":24,"27":3},{"2":1,"6":2,"7":1,"9":1,"10":1,"14":72,"15":103,"16":2,"17":1,"23":33,"24":1,"25":3,"27":4},{"2":7,"6":7,"9":2,"10":4,"11":6,"14":129,"15":97,"17":1,"21":1,"23":36,"24":2,"25":9,"27":7},{"2":2,"4":1,"5":1,"6":4,"9":1,"10":2,"11":10,"14":90,"15":104,"16":2,"17":2,"23":15,"24":3,"25":7,"27":4},{"2":1,"6":3,"10":1,"11":7,"14":108,"15":121,"17":5,"23":30,"24":3,"25":3,"27":9},{"2":2,"6":1,"7":2,"11":1,"14":133,"15":123,"17":1,"23":28,"24":3,"25":3,"27":2},{"11":1,"14":73,"15":120,"16":1,"17":3,"23":58,"24":1,"25":2,"27":2},{"2":1,"4":1,"9":1,"10":1,"14":85,"15":125,"16":1,"23":56,"25":1},{"2":2,"8":1,"11":2,"14":85,"15":80,"23":59,"24":1},{"1":1,"4":1,"7":2,"9":1,"10":1,"11":4,"14":79,"15":93,"23":22,"24":1,"25":1},{"7":1,"10":3,"11":3,"14":94,"15":99,"16":1,"23":28,"25":2,"27":1},{"2":2,"11":4,"14":70,"15":92,"16":1,"23":44,"24":3,"25":5},{"6":1,"11":5,"14":72,"15":71,"16":1,"23":16,"24":3},{"10":1,"11":5,"14":91,"15":107,"23":24,"24":1},{"2":2,"6":1,"11":5,"14":90,"15":98,"23":48,"25":1,"27":1},{"11":5,"14":66,"15":88,"16":3,"17":1,"23":13,"24":5,"25":2},{"2":1,"7":1,"11":4,"14":92,"15":92,"16":1,"17":1,"23":30,"24":1,"25":2},{"2":1,"11":1,"14":71,"15":216,"23":27,"25":1,"27":1},{"2":1,"9":1,"11":4,"14":79,"15":77,"23":23,"25":1},{"7":1,"11":4,"14":96,"15":102,"16":1,"23":23,"24":1},{"2":1,"11":6,"14":67,"15":62,"23":11,"24":1},{"7":2,"11":3,"12":2,"14":103,"15":88,"16":1,"23":24,"27":1},{"2":1,"11":8,"12":11,"14":99,"15":59,"16":1,"23":20,"24":1},{"2":12,"11":5,"12":21,"14":77,"15":55,"16":4,"23":43},{"2":9,"4":2,"11":7,"14":88,"15":81,"23":29,"24":1},{"11":7,"12":2,"14":65,"15":76,"23":16},{"12":1,"14":101,"15":47,"16":2,"23":5},{"7":1,"11":1,"12":1,"14":76,"15":79,"16":1,"23":2},{"2":1,"7":3,"11":9,"12":1,"14":109,"15":68,"23":5,"24":1},{"2":6,"7":2,"11":4,"12":1,"14":104,"15":63,"16":2,"23":3},{"2":5,"4":1,"7":2,"8":1,"11":9,"14":115,"15":69,"16":3,"23":2},{"7":1,"8":1,"11":9,"14":68,"15":69,"16":3,"23":2,"24":1},{"11":3,"14":53,"15":55,"23":1,"24":2,"25":1,"27":1},{"4":1,"8":1,"11":3,"14":67,"15":58,"16":1,"23":2,"24":1},{"4":1,"11":7,"14":47,"15":49,"23":4,"24":1},{"11":8,"14":57,"15":46,"16":1,"27":2},{"9":1,"11":4,"14":53,"15":48,"16":1,"27":3},{"2":1,"9":1,"11":7,"14":74,"15":60,"23":2,"24":1},{"2":1,"4":2,"6":1,"9":13,"10":1,"11":49,"14":75,"15":72,"16":1,"17":25,"23":9,"24":5,"25":1,"27":7},{"4":1,"5":1,"6":1,"7":1,"9":29,"10":1,"11":68,"14":79,"15":65,"16":5,"17":84,"19":1,"23":12,"24":4,"25":2,"27":7},{"4":1,"6":1,"9":22,"10":1,"11":19,"14":66,"15":70,"16":2,"17":45,"23":7,"25":2,"27":6},{"2":2,"9":9,"11":19,"12":1,"14":55,"15":50,"16":1,"17":27,"19":1,"23":3,"24":1,"27":2},{"2":1,"9":6,"11":22,"14":61,"15":65,"17":19,"23":5,"24":2,"27":2},{"2":1,"6":1,"9":17,"11":10,"14":37,"15":69,"17":28,"23":7,"25":1,"27":3},{"9":32,"11":16,"14":50,"15":82,"17":30,"19":2,"23":10,"27":2},{"2":1,"4":3,"9":23,"10":1,"11":6,"14":47,"15":54,"16":3,"17":43,"19":3,"23":12,"24":2},{"2":3,"5":1,"8":1,"9":15,"10":1,"11":3,"14":35,"15":59,"17":31,"19":2,"25":1,"27":4},{"9":11,"11":9,"14":46,"15":65,"16":1,"17":22,"23":3,"24":1,"25":1}],"3570009":[{},null,null,{"23":1,"27":1},null,null,{"2":1,"6":1,"17":1,"25":1},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{},{},{"17":3,"25":1,"27":1},null,null,{"11":1},null,null,null,null,null,null,null,null,{"9":1},{"14":1,"23":2},{"14":2,"15":1},{"7":1,"14":12,"23":2},{"11":4,"14":8,"23":2},{"11":2,"14":11,"15":4,"23":14},{"2":6,"11":3,"14":14,"15":5,"23":4},{"11":3,"14":15,"15":19,"23":7},{"14":23,"15":6},{"14":2},{"7":1,"11":3,"14":22,"15":13},{"7":1,"11":2,"14":41,"15":20},{"4":1,"7":1,"8":1,"11":4,"14":66,"15":27},{"11":6,"14":30,"15":29,"24":1},{"11":2,"14":14,"15":26,"25":1},{"11":2,"14":16,"15":24,"24":1},{"11":4,"14":21,"15":26},{"11":4,"14":19,"15":23},{"11":2,"14":26,"15":27},{"9":1,"11":5,"14":27,"15":33},{"2":1,"11":2,"14":21,"15":17,"17":1},{"7":1,"11":2,"14":32,"15":27},{"9":14,"11":4,"14":20,"15":26,"17":1},{"9":5,"11":5,"14":18,"15":22,"17":3,"23":1},{"9":2,"11":9,"14":36,"15":33,"17":1,"23":1},{"9":8,"11":2,"14":25,"15":28,"17":5,"25":1},{"9":13,"11":2,"14":32,"15":47,"17":5,"19":2,"23":1},{"9":11,"11":1,"14":23,"15":26,"17":18,"19":2,"24":1},{"9":6,"11":2,"14":15,"15":18,"17":4},{"9":4,"11":5,"14":24,"15":26,"16":1,"17":2}],"VYAIRE":[{"2":1,"6":1,"10":1,"23":1,"24":1,"27":1},{"2":1,"17":1,"20":2,"23":2,"27":1},{"2":1,"23":3,"27":1},{"2":1,"3":1,"23":3,"27":1},{"10":1,"27":1},{"1":1,"25":1,"27":1},{"2":2},{"17":1},{"27":1},{},{"6":1,"23":1},{"2":2},{"2":1,"7":1,"23":1},{},{"2":1,"27":1},{"2":1,"20":1,"24":1},{"23":1},{},{"2":1,"23":1,"27":2},{"23":1,"27":1},{"23":1,"27":2},{"6":1,"27":1},{"2":2,"27":1},{"2":1,"24":1,"27":2},{},{"2":1},{"25":2},{"2":1,"27":1},{},{"27":1},{"4":1,"25":1},{"22":1},{"2":4,"10":1,"27":1},{"2":2,"27":1},{"2":3,"10":1},{"7":1,"10":1,"27":2},{"2":1,"19":1,"22":1},{"23":1},{"2":1,"10":1,"27":2},{"25":2},{"1":4,"7":1,"10":4,"14":3,"17":1,"22":3,"23":3,"24":1,"25":6,"27":1},{"1":2,"2":1,"6":1,"7":6,"10":4,"14":2,"22":2,"23":4,"25":1,"27":8},{"1":3,"3":1,"7":7,"10":12,"14":2,"17":1,"22":2,"23":7,"24":2,"27":2},{"1":2,"7":3,"10":6,"14":4,"22":6,"23":8,"27":5},{"1":1,"7":1,"9":1,"10":8,"12":1,"14":4,"15":1,"16":1,"19":1,"22":4,"23":7},{"5":1,"10":6,"22":21,"23":13,"27":4},{"5":1,"7":1,"10":3,"17":1,"22":3,"23":4,"27":1},{"1":2,"10":2,"19":1,"22":19,"23":5,"27":2},{"12":1,"22":19,"23":2,"25":3,"27":6},{"1":1,"2":1,"18":1,"22":6,"23":6,"24":1,"27":4},{"1":1,"22":16,"23":9,"24":1,"27":7},{"10":5,"12":1,"15":1,"22":17,"23":2,"27":7},{"10":2,"22":3,"23":1,"26":1,"27":3},{"10":1,"22":3,"23":4,"27":1},{"22":3,"23":1,"27":4},{"22":2,"23":1,"27":1},{"22":1,"23":3,"27":2},{"2":1,"10":5,"12":2,"18":1,"22":3,"23":7,"27":2},{"10":5,"12":1,"22":1,"23":1,"25":1},{"10":1,"17":1,"23":5,"24":1,"27":1},{"12":1,"23":3,"24":1,"27":1},{"2":1,"10":1,"14":1,"22":1,"23":2},{"10":3,"22":4,"23":2,"24":2,"27":2},{"10":3,"18":1,"23":1,"24":1,"27":1},{"10":3,"22":1,"24":1,"27":2},{"10":19,"17":2,"22":1,"23":2,"24":2,"27":5}],"301.100.030":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{},null,null,{"22":5},{"22":5,"23":1,"25":2},{"22":2,"23":1},{"1":1,"22":3,"23":2,"24":1,"27":1},{"10":3,"15":1,"22":7,"23":1},{"22":1,"27":1},{"10":1,"23":3},{"22":2,"23":1},{"22":1,"23":1},{"22":1,"23":1},{"10":2,"22":1,"23":2},{"10":2,"25":1},{"10":1,"17":1,"23":2,"27":1},{"23":1},{"10":1,"23":2},{"10":3,"22":4,"23":2,"27":1},{"10":2,"23":1},{"10":1,"22":1,"24":1,"27":1},{"10":7,"23":2,"24":1,"27":1}],"301.100.130":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"10":1},{"22":1},{},{},{"23":1},{},{"10":1},null,{"27":1},{},null,{},{},null,{"23":1,"24":1},null,{"24":1},{},{"10":1},{"10":1,"22":1}],"40800BAXUS":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"14":1},null,null,null,{},null,{"11":1},{"15":4,"23":2},{"23":1},null,{},{"14":1},{},{"11":1},{"27":3},{},{"11":2,"15":3,"17":1,"23":1,"27":1},{"11":2,"14":2,"15":4,"17":2,"23":3,"27":2},{"14":1,"15":3,"17":1,"23":1},{"14":2},{"11":2,"14":1,"15":6,"17":2},{"9":1,"15":2,"17":1,"23":2},{"9":2,"11":4,"14":3,"15":4,"17":4,"23":2,"27":1},{"14":6,"15":1,"17":1,"23":1},{"5":1,"9":1,"14":1,"17":4},{"17":2,"23":1}],"INFUTRONIX":[{"9":3,"17":1},null,{"17":1},{"9":1,"15":1,"17":1},null,{"9":1},{"16":1,"17":2},{"9":1},null,{"16":1},null,{"17":1},{},{},{"17":1},{"9":1},{},{"17":1},{},{"17":2},{},{},{},{"9":1,"11":1},{"17":1},{"9":1},{"9":2,"11":1,"27":1},{"25":1,"27":1},{"9":1,"11":2},{"2":1,"11":4,"25":1},{"11":1},{"10":3,"25":1},{},{"9":1,"15":3,"17":4},{"9":1,"10":2,"11":2,"17":2,"24":3,"25":1,"27":2},{"10":1,"11":6,"16":1,"17":1},{"11":3},{"15":1,"16":2,"17":3},{"11":1,"16":1,"17":2,"19":1},{},{"9":2,"16":2,"17":7,"26":1},{"9":1,"11":2,"17":1},{"6":1,"11":2,"12":1,"14":1,"17":2,"24":12},{"2":1,"7":1,"11":1,"15":1,"17":12,"24":13},{"2":1,"7":6,"10":10,"11":3,"16":1,"17":4,"24":11},{"2":1,"7":14,"9":1,"10":2,"11":2,"17":4,"19":1},{"7":3,"10":1,"11":1,"17":3,"24":2},{"11":3},{},{},null,null,null,null,null,null,null,null,{"23":1,"27":1},null,null,null,null,null,null,null],"IT1025":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"IT1053":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"IT1062":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"IT1078":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"IT1124":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"IT1063":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"rules":{"88073":["Pump connectivity errors","Application Network Problem","Communication or Transmission Problem","Intermittent Communication Failure","Wireless Communication Problem"],"89366":["Ventilation stops","No Device Output","No Flow","Unexpected Shutdown"],"93191":["False infusion-complete message","Device Displays Incorrect Message","False Alarm"],"94124":["Battery, blockage, leakage, flow or housing damage","Battery Problem","Failure to Run on Battery","Premature Discharge of Battery","Obstruction of Flow","Fluid/Blood Leak","Insufficient Flow or Under Infusion","Excess Flow or Over-Infusion","Crack"],"89017":["Reduced or absent delivery","Insufficient Flow or Under Infusion","Failure to Infuse","No Flow","Failure to Deliver"],"92562":["False occlusion alarm","False Alarm"],"94446":["Inadequate service testing"],"95505":["Door fails to close","Difficult to Open or Close"],"96289":["Missing mounting screws","Component Missing"],"97335":["Premature wear or excess delivery","Naturally Worn","Excess Flow or Over-Infusion"],"98306":["Incomplete release testing"],"96388":["Gasket failure or moisture damage","Failure to Seal","Moisture Damage"],"96822":["False syringe detection","Device Sensing Problem","Device Displays Incorrect Message","Failure to Sense"],"97296":["Blank screen or false motor error","No Display/Image","Device Displays Incorrect Message","False Alarm"],"92243":["Frozen application or controls","Application Program Freezes or Fails to Launch","Key or Button Unresponsive/not Working"]}}
+function termSpike(window,j){
+ if(window.length!==7||window.some(v=>v==null))return null
+ const series=window.map(v=>v[j]??0)
+ const past=series.slice(0,6),base=median(past),mad=median(past.map(n=>Math.abs(n-base)))
+ const threshold=Math.max(10,.25*base,4.4478*mad)
+ return {series,base,threshold,up:series[6]-base>threshold}
+}
+function modeReplay(lag,days){
+ const products=productReplay(lag,days)
+ return Object.entries(modeData.rules).map(([id,[reason,...terms]])=>{
+  const cases=products.filter(p=>p.id===id),p=cases[0]
+  const levels=[1,2].map(level=>{
+   const rows=[]
+   for(const item of level===1?[p]:cases){
+    const key=level===1?item.firm:item.model
+    item.months.forEach((m,i)=>{
+     if(!m.near)return
+     const window=modeData.series[key].slice(i,i+7)
+     if(window.some(v=>v==null))return
+     const scores=modeData.labels.map((label,j)=>({label,target:terms.includes(label),...termSpike(window,j)}))
+     rows.push({key,month:m.month,lead:m.lead,date:iso(m.cutoff),volume:m.flags[level],scores})
+    })
+   }
+   const eligible=terms.length>0&&rows.length>0
+   const hits=rows.flatMap(r=>r.scores.filter(s=>s.up&&s.target).map(s=>({...s,...r}))).sort((a,b)=>b.lead-a.lead)
+   return {rows,eligible,hits,volume:rows.some(r=>r.volume),other:rows.some(r=>r.scores.some(s=>s.up&&!s.target))}
+  })
+  return {id,reason,terms,levels,p,models:cases.map(c=>c.model)}
+ }).sort((a,b)=>a.p.date.localeCompare(b.p.date))
+}
+
 function researchApp(){
  const views={
+  modes:['Failure modes before recalls','Did reports of a specific problem spike before a firm began notifying customers? Compare exact FDA problem labels with 15 historical pump and ventilator recalls.'],
   models:['Manufacturer and model signals','Compare the same reporting spike detector at three levels across 15 selected FDA recall events.'],
   recalls:['Historical recall comparison','Were unusual increases in reports followed by recalls more often than other months? Compare five years of reporting with the dates firms began notifying customers.'],
   atlas:['Failure Atlas','Explore links between devices and reported problems. Select a device or label to inspect the underlying counts.'],
@@ -571,7 +606,8 @@ function researchApp(){
  for(const k of [...Object.keys(taxonomy),'Unmapped'])option(family,k,k)
  for(const [k,v] of Object.entries(study.devices))option(el('cohort'),v.name+' ('+k+')',k)
  for(const [,firm,,models] of productPanel.groups)for(const k of models)option(el('product'),firm+' · '+k,k)
- for(const key of ['product','cohort','lag','horizon'])el(key).onchange=draw
+ for(const [id,[name]] of Object.entries(modeData.rules))option(el('caseFilter'),id+' · '+name,id)
+ for(const key of ['caseFilter','product','cohort','lag','horizon'])el(key).onchange=draw
  function updateMonths(){
   const previous=period.value
   period.replaceChildren()
@@ -708,6 +744,87 @@ function researchApp(){
    const link=add(details,'a','FDA source ↗');link.href=s.r.eventsURL
   }
  }
+ function failureStudy(){
+  const lag=Number(el('lag').value),days=Number(el('horizon').value)
+  const selected=el('caseFilter').value
+  const cases=modeReplay(lag,days).filter(c=>!selected||c.id===selected)
+  el('coverage').textContent=cases.length+' of 15 recalls · '+days+' days before first notice'
+  el('more').hidden=true
+  const totals=cases.map(c=>c.levels[1]).filter(x=>x.eligible)
+  if(totals.length){
+   const matches=totals.filter(x=>x.hits.length).length
+   add(canvas,'h2',matches+' of '+totals.length+' eligible recalls had a matching model signal')
+  }else add(canvas,'h2','No eligible model comparison')
+
+  for(const c of cases){
+   const hit=c.levels[1].hits[0]
+   if(hit){
+    note(c.p.name+' · '+hit.key+' · '+hit.month+' — '+hit.series[6]+' reports tagged “'+hit.label+'” versus a six-month median of '+hit.base+'. Modeled availability '+hit.date+', '+hit.lead+' days before first notice.','notice')
+    if(c.id==='97335')note('The FDA record describes lubricant breakdown and premature gear wear that could cause excess delivery. The label captures the delivery symptom. It cannot identify the worn component or link reports to affected serial numbers.')
+   }
+  }
+  const summary=table(['Scope','Eligible recalls','Related label','Other label','Volume spike'])
+  for(const i of [1,0]){
+   const eligible=cases.map(c=>c.levels[i]).filter(x=>x.eligible)
+   const tr=add(summary,'tr')
+   cell(tr,i?'Exact model':'Manufacturer')
+   cell(tr,eligible.length+' / '+cases.length)
+   for(const key of ['hits','other','volume'])cell(tr,eligible.length?eligible.filter(x=>key==='hits'?x.hits.length:x[key]).length:'—')
+  }
+  note('A related label describes a symptom in the recall notice. It cannot confirm the engineering cause. Other labels can spike in the same window. Volume uses the same eligible months.','notice')
+  const status=(c,x)=>!c.terms.length?'No proxy':!x.eligible?'Insufficient':x.hits.length?x.hits[0].lead+' days':'No match'
+  add(canvas,'h2','Recall evidence')
+  note('Lead time starts when the first matching flag would have been available. Select a recall to inspect exact labels and monthly counts.')
+  const body=table(['FDA first notice','Product','Reported problem','Model','Manufacturer'])
+  for(const c of cases){
+   const tr=add(body,'tr')
+   add(cell(tr,''),'a',c.p.date+' ↗').href=recallURL(c.p.record)
+   cell(tr,c.p.name)
+   const b=add(cell(tr,''),'button',c.reason)
+   b.type='button';b.className='caseLink'
+   b.onclick=()=>{el('caseFilter').value=c.id;draw();canvas.scrollIntoView({block:'start'})}
+   for(const i of [1,0])cell(tr,status(c,c.levels[i]))
+  }
+  if(selected){
+   const c=cases[0]
+   add(canvas,'h2',c.reason)
+   note(c.p.name+' · '+c.models.join(', ')+' · FDA event '+c.id)
+   note(c.terms.length?'Exact labels checked — '+c.terms.join(' · '):'A service or testing omission has no direct symptom label in this study.')
+   const reset=add(canvas,'button','Show all recalls')
+   reset.type='button';reset.onclick=()=>{el('caseFilter').value='';draw()}
+  }
+  add(canvas,'h2',selected?'Monthly evidence':'Matching spikes')
+  const audit=table(['Series','Report month','FDA problem','Count','Median','Trigger','Lead'])
+  let shown=0
+  output=[['event','first_notice','record','symptom','scope','series','window_days','delay_days','month','available','lead_days','term','related','prior_six_counts','count','median','threshold','flag','volume_flag','status']]
+  for(const c of cases)for(const i of [1,0]){
+   const x=c.levels[i],scope=i?'Model':'Manufacturer'
+   const prefix=[c.id,c.p.date,recallURL(c.p.record),c.reason,scope]
+   if(!x.eligible){
+    output.push([...prefix,i?c.models.join('|'):c.p.firm,days,lag,...Array(11).fill(''),status(c,x)])
+    continue
+   }
+   for(const r of x.rows)for(const s of r.scores){
+    output.push([...prefix,r.key,days,lag,r.month,r.date,r.lead,s.label,s.target,s.series.slice(0,6).join('|'),s.series[6],s.base,s.threshold,s.up,r.volume,'Scored'])
+    if(!s.target||(!selected&&!s.up))continue
+    const tr=add(audit,'tr')
+    for(const v of [r.key,r.month,s.label,s.series[6],s.base,fmt(s.base+s.threshold),s.up?r.lead+' days':'—'])cell(tr,v)
+    shown++
+   }
+  }
+  if(!shown)note(selected?'No eligible symptom counts for this selection.':'No related label exceeded its trigger.')
+  const others=cases.flatMap(c=>c.levels.filter(x=>x.eligible).flatMap(x=>x.rows.flatMap(r=>r.scores.filter(s=>s.up&&!s.target).map(s=>[c.p.date,r.key,r.month,s.label,s.series[6],s.base]))))
+  if(others.length){
+   add(canvas,'h2','Spikes outside the recall mapping')
+   note('These labels crossed the same trigger. They are outside the selected symptom list, so they do not count as matches.')
+   const rest=table(['First notice','Series','Month','Problem','Count','Median'])
+   for(const row of others){
+    const tr=add(rest,'tr')
+    for(const v of row)cell(tr,v)
+   }
+  }
+  note('The CSV includes other monitored labels and six baseline counts for each scored month. Manufacturer signals can come from other models.')
+ }
  function modelStudy(){
   const lag=Number(el('lag').value),days=Number(el('horizon').value),key=el('product').value
   const products=productReplay(lag,days).filter(p=>!key||key===p.model)
@@ -834,6 +951,7 @@ function researchApp(){
   if(view==='atlas')atlas(observations(groups,period.value))
   if(view==='taxonomy')dictionary(observations(groups))
   if(view==='signals')signals()
+  if(view==='modes')failureStudy()
   if(view==='models')modelStudy()
   if(view==='recalls')recallStudy()
   exportButton.disabled=output.length<2
@@ -872,8 +990,16 @@ function researchApp(){
   el('eyebrow').textContent='Device Watch   /   Research tools'
   el('researchTitle').textContent=views[view][0]
   el('intro').textContent=views[view][1]
-  for(const [control,target] of [['family','atlas'],['window','atlas'],['direction','signals'],['product','models'],['cohort','recalls'],['lag','recalls'],['horizon','recalls'],['query','taxonomy']])el(control+'Control').hidden=view!==target&&!(view==='models'&&['lag','horizon'].includes(control))
+  for(const [control,target] of [['family','atlas'],['window','atlas'],['direction','signals'],['caseFilter','modes'],['product','models'],['cohort','recalls'],['lag','recalls'],['horizon','recalls'],['query','taxonomy']])el(control+'Control').hidden=view!==target&&!(['models','modes'].includes(view)&&['lag','horizon'].includes(control))
   const expl=el('explanation');expl.replaceChildren()
+  if(view==='modes'){
+   add(expl,'h2','How to read this study')
+   add(expl,'p','We mapped symptoms from recall descriptions to exact FDA problem labels before evaluating spikes. Two testing omissions lack a proxy. Some labels are broad, and a report may list several problems or devices. We test each term separately and count each event once per scope.')
+   add(expl,'p','Scoring requires seven consecutive monthly problem histograms. An absent label in a complete histogram counts as zero. A missing histogram makes that window ineligible. Each trigger is the previous six-month median plus the largest of 10, 25% of that median or 4.4478 times the median absolute deviation. Only counts above it flag.')
+   add(expl,'p','The delay starts at month end. We use revised openFDA data from '+productPanel.release+' and cannot reconstruct historical publication times. The selected cases, multiple labels and overlapping windows limit interpretation. This study cannot estimate predictive accuracy or establish root cause.')
+   add(expl,'a','See model-level comparisons →').href='#models'
+   focus=null;draw();return
+  }
   if(view==='models'){
    add(expl,'h2','Model study · openFDA '+productPanel.release)
    add(expl,'p','We filter device reports by FDA code and manufacturer name token, then by exact model number from recall descriptions. Aliases, missing fields and reports listing multiple devices can distort matches. No matches can also mean unrecorded identifiers.')
@@ -914,7 +1040,7 @@ function researchApp(){
  window.addEventListener('hashchange',route)
  window.addEventListener('resize',connect)
  updateMonths();route()
- catalogReady.then(()=>{if(views[view]&&view!=='recalls'&&view!=='models')more()})
+ catalogReady.then(()=>{if(views[view]&&view!=='recalls'&&view!=='models'&&view!=='modes')more()})
 }
 if(typeof window!=='undefined'&&document.querySelectorAll)researchApp()
 </script></body></html>
