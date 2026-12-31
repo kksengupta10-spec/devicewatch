@@ -78,16 +78,19 @@ footer h2{font-size:17px}
 
 nav{flex-wrap:wrap;padding-block:12px}
 .picker{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:14px}
-#device{font:inherit;font-weight:600;background:#fff;color:var(--ink);border:1px solid #abbcc4;border-radius:4px;padding:9px 11px;min-width:215px}
+#device{font:inherit;font-weight:600;background:#fff;color:var(--ink);border:1px solid #abbcc4;border-radius:4px;padding:9px 11px;min-width:215px;max-width:min(34vw,365px)}
 nav a{margin-left:10px}
 #scope{max-width:680px;margin-top:4px;font-size:14px}
 .hero>div{min-width:0}
-@media(max-width:760px){.picker{order:3;width:100%;margin:0}#device{flex:1;min-width:0;font-size:16px}nav{gap:12px}nav a{margin:0}}
+@media(max-width:760px){.picker{order:3;width:100%;margin:0}#device{flex:1;min-width:0;max-width:100%;font-size:16px}nav{gap:12px}nav a{margin:0}}
 @media(max-width:690px){#chart button:not([aria-pressed=true]) span{display:none}}
+#heading{overflow-wrap:anywhere}
+#catalogStatus{font-size:14px;color:#735018}
+#catalogStatus:not(:empty){padding-top:12px}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg width="31" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path stroke="#78d6bb" stroke-width="3.5" d="M3 24V13m8 11V5m8 19V10m8 14V2"/></svg>Device Watch</div><label class="picker" for="device">Device<select id="device"></select></label><a href="#method">Data &amp; methods ↓</a></nav></header>
-<main class="wrap">
+<main class="wrap"><div id="catalogStatus" role="status"></div>
 <div class="hero row"><div><div class="kicker">FDA product code &nbsp; <span id="code"></span></div>
 <h1 id="heading"></h1><p>Adverse event reports received by the FDA</p><p id="scope"></p></div>
 <button id="save"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Download CSV</button></div>
@@ -117,17 +120,21 @@ const picker=el('device')
 for(const group of devices)add(picker,'option',group.name+' ('+group.code+')').value=group.code
 function switchDevice(code){
  active=devices.find(d=>d.code===code)||data
+ const release=active
  rows=active.rows
  picker.value=active.code
  el('code').textContent=active.code
  el('heading').textContent=active.name
  document.title=active.name+' | Device Watch'
- el('scope').textContent=['LZG','FRN'].includes(active.code)?'':active.scope
+ el('scope').textContent=['LZG','FRN'].includes(active.code)||active.scope===active.name?'':active.scope
  el('filter').value=''
  el('chart').replaceChildren()
+ setCitation(active)
+ function setCitation(data){
  el('citation').textContent='Device Watch. '+active.name+': FDA adverse event reports ('+active.code+'), '+rows[0].month+' to '+rows.at(-1).month+'. Source: FDA MAUDE via openFDA, updated '+data.updated+'. https://kksengupta10-spec.github.io/devicewatch/?device='+active.code
-el('source').textContent='Source: FDA MAUDE via openFDA · Updated '+data.updated
-el('asof').textContent='FDA MAUDE · Updated '+new Date(data.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+ }
+el('source').textContent='Source: FDA MAUDE via openFDA · Updated '+release.updated
+el('asof').textContent='FDA MAUDE · Updated '+new Date(release.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
 el('period').textContent=[rows[0],rows.at(-1)].map(r=>date(r).slice(0,3)+' '+r.month.slice(0,4)).join(' – ')
 el('total').textContent=rows.reduce((n,r)=>n+sum(r),0).toLocaleString('en-US')+' reports'
 for(const r of rows){
@@ -135,12 +142,53 @@ for(const r of rows){
  add(b,'span',sum(r).toLocaleString('en-US'));add(b,'i').style.height=145*sum(r)/Math.max(...rows.map(sum))+'px';add(b,'div',date(r).slice(0,3))}
 select(rows.find(r=>r.month===selected?.month)||rows.at(-1))
 }
-picker.onchange=()=>{
- switchDevice(picker.value)
+let revision=0
+const catalog=new Map()
+async function choose(code){
+ const ticket=++revision
+ el('catalogStatus').textContent=''
+ if(!devices.some(d=>d.code===code)&&catalog.has(code)){
+  el('catalogStatus').textContent='Loading FDA reports for '+code+'…'
+  try{
+   const d=await readJSON('catalog/'+code+'.json?v='+catalog.get(code).updated)
+   if(ticket!==revision)return
+   if(d.code!==code||d.rows.length!==12||!d.rows.every(r=>['events','problems'].every(k=>r[k+'URL'].startsWith('https://api.fda.gov/device/event.json?'))))throw Error('Bad snapshot')
+   devices.push(d)
+  }catch{
+   if(ticket===revision){
+    picker.value=active.code
+    el('catalogStatus').textContent='Could not load '+code+'. Showing '+active.name+'. Try again shortly.'
+   }
+   return
+  }
+ }
+ el('catalogStatus').textContent=''
+ switchDevice(code)
  if(typeof location!=='undefined' && location.protocol.startsWith('http')){
   const url=new URL(location.href)
   url.searchParams.set('device',active.code)
   history.replaceState(null,'',url)
+ }
+}
+picker.onchange=()=>choose(picker.value)
+async function readJSON(path){
+ const response=await fetch(path,{cache:'no-cache'})
+ if(!response.ok)throw Error('Catalog unavailable')
+ return response.json()
+}
+async function loadCatalog(requested){
+ const start=revision
+ try{
+  const extra=await readJSON('catalog/devices.json')
+  for(const [code,meta] of Object.entries(extra).sort((a,b)=>a[1].name.localeCompare(b[1].name))){
+   if(!/^[A-Z]{3}$/.test(code)||devices.some(d=>d.code===code))continue
+   catalog.set(code,meta)
+   add(picker,'option',meta.name+' ('+code+')').value=code
+  }
+  if(start===revision&&catalog.has(requested))await choose(requested)
+  else if(start===revision&&requested&&!devices.some(d=>d.code===requested))el('catalogStatus').textContent='Unknown device code. Showing insulin pumps.'
+ }catch{
+  el('catalogStatus').textContent='Additional devices are unavailable. Showing the built-in device list.'
  }
 }
 function add(parent,tag,text=''){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
@@ -168,7 +216,9 @@ function showProblems(r){
  const line=add(el('labels'),'div');line.style.gridRow=rowIndex+1;line.className='line';add(line,'span',k);add(line,'b',v)
  const bar=add(el('labels'),'div');bar.className='bar';bar.style.gridRow=line.style.gridRow;bar.style.width=100*v/Math.max(...Object.values(r.problems))+'%'
  }}
-switchDevice(typeof location==='undefined'?'LZG':new URLSearchParams(location.search).get('device'))
+const requested=typeof location==='undefined'?'LZG':new URLSearchParams(location.search).get('device')
+switchDevice(requested)
+if(typeof location!=='undefined'&&location.protocol.startsWith('http'))loadCatalog(requested)
 function moveMonth(event){
  const buttons=[...el('chart').children], current=buttons.indexOf(document.activeElement)
  if(current<0)return
@@ -186,5 +236,5 @@ if(el('chart').addEventListener)el('chart').addEventListener('keydown',moveMonth
 el('save').onclick=()=>{
  const lines=['product_code,month,category,label,count']
  for(const r of rows)for(const k of ['events','problems'])for(const [label,n] of Object.entries(r[k]))lines.push([active.code,r.month,k,'"'+label.replaceAll('"','""')+'"',n].join(','))
- const a=document.createElement('a');a.download=active.code+'-'+data.updated+'.csv';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ const a=document.createElement('a');a.download=active.code+'-'+active.updated+'.csv';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 </script></body></html>
