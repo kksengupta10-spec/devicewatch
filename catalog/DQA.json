@@ -1,0 +1,302 @@
+{
+  "code": "DQA",
+  "name": "Oximeter",
+  "scope": "Oximeter",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 65,
+        "Injury": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 17,
+        "Device Alarm System": 15,
+        "Image Display Error/Artifact": 12,
+        "Low Readings": 8,
+        "Unexpected Shutdown": 8,
+        "High Readings": 6,
+        "Imprecise or Erratic Results": 4,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 3,
+        "Failure to Analyze Signal": 2,
+        "Failure to Deflate": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 77,
+        "Death": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 35,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 18,
+        "Unable to Obtain Readings": 18,
+        "Loose or Intermittent Connection": 17,
+        "Patient Device Interaction Problem": 6,
+        "Device Alarm System": 5,
+        "Erratic or Intermittent Display": 4,
+        "Unexpected Shutdown": 4,
+        "Ambient Noise Problem": 3,
+        "High Readings": 3
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 73,
+        "Injury": 4,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 20,
+        "High Readings": 19,
+        "Low Readings": 7,
+        "Device Alarm System": 6,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 5,
+        "Image Display Error/Artifact": 4,
+        "Failure to Analyze Signal": 3,
+        "Unexpected Shutdown": 3,
+        "Adverse Event Without Identified Device or Use Problem": 2,
+        "Data Problem": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 74.3
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 80,
+        "Death": 1,
+        "Injury": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 28,
+        "Low Readings": 16,
+        "Device Alarm System": 9,
+        "Unexpected Shutdown": 8,
+        "High Readings": 7,
+        "Patient Device Interaction Problem": 4,
+        "Sensing Intermittently": 4,
+        "Failure to Analyze Signal": 3,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 3,
+        "Imprecise or Erratic Results": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 79.7
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 71,
+        "Injury": 1,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 15,
+        "Unexpected Shutdown": 10,
+        "Low Readings": 9,
+        "High Readings": 7,
+        "Inappropriate or Unexpected Reset": 6,
+        "Device Alarm System": 4,
+        "Failure to Sense": 4,
+        "Sensing Intermittently": 4,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 3,
+        "Defective Alarm": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 77.7
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 94,
+        "Injury": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 31,
+        "Low Readings": 16,
+        "High Readings": 11,
+        "Failure to Analyze Signal": 10,
+        "Image Display Error/Artifact": 10,
+        "Device Alarm System": 6,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 5,
+        "Unexpected Shutdown": 5,
+        "Defective Alarm": 4,
+        "Sensing Intermittently": 4
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 83.3
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 77
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 23,
+        "Low Readings": 13,
+        "High Readings": 12,
+        "Patient Device Interaction Problem": 7,
+        "Unexpected Shutdown": 7,
+        "Device Alarm System": 6,
+        "Failure to Analyze Signal": 4,
+        "No Audible Alarm": 3,
+        "Inappropriate or Unexpected Reset": 2,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 81.7
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 57,
+        "Injury": 10,
+        "Death": 1,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Image Display Error/Artifact": 14,
+        "Incorrect Measurement": 14,
+        "Unexpected Shutdown": 12,
+        "Device Alarm System": 10,
+        "Sensing Intermittently": 8,
+        "Delayed Program or Algorithm Execution": 7,
+        "Low Readings": 7,
+        "Failure to Analyze Signal": 6,
+        "Failure to Sense": 6,
+        "Imprecise or Erratic Results": 3
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 80.3
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 176,
+        "Other": 7,
+        "Injury": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect, Inadequate or Imprecise Result or Readings": 32,
+        "Unable to Obtain Readings": 29,
+        "Incorrect Measurement": 26,
+        "Unexpected Shutdown": 18,
+        "Display or Visual Feedback Problem": 17,
+        "Device Alarm System": 11,
+        "Failure to Power Up": 10,
+        "High Readings": 9,
+        "Low Readings": 8,
+        "Computer System Security Problem": 6
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 110.3
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 135,
+        "Death": 2,
+        "Injury": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 31,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 15,
+        "High Readings": 13,
+        "Low Readings": 12,
+        "Device Alarm System": 11,
+        "Unable to Obtain Readings": 11,
+        "Unexpected Shutdown": 11,
+        "Defective Alarm": 9,
+        "Failure to Analyze Signal": 4,
+        "Failure to Power Up": 4
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 130.7
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 82,
+        "Injury": 4,
+        "Death": 3,
+        "Other": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 38,
+        "High Readings": 11,
+        "Unexpected Shutdown": 9,
+        "Low Readings": 8,
+        "Device Alarm System": 7,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 7,
+        "Failure to Analyze Signal": 4,
+        "Sensing Intermittently": 3,
+        "Computer System Security Problem": 2,
+        "Image Display Error/Artifact": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 138.0
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 49,
+        "Other": 7,
+        "Injury": 3,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Incorrect Measurement": 15,
+        "High Readings": 10,
+        "Computer System Security Problem": 6,
+        "Low Readings": 6,
+        "Unexpected Shutdown": 5,
+        "Incorrect, Inadequate or Imprecise Result or Readings": 4,
+        "Defective Alarm": 3,
+        "Sensing Intermittently": 3,
+        "Application Program Freezes or Fails to Launch": 2,
+        "Image Display Error/Artifact": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQA+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 96.3
+      }
+    }
+  ]
+}
