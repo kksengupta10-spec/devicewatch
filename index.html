@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insulin pump reports | Device Watch</title>
+<style>
+:root{--ink:#132836;--muted:#506675;--rule:#d4dddf;--accent:#006d61;--wash:#f3f7f6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1140px,91%);margin:auto}
+header{background:#102b3a;color:white}
+.row,nav,.brand,#types>div,.line{display:flex;justify-content:space-between;align-items:center;gap:16px}
+nav{min-height:68px}
+.brand{gap:11px;font:600 24px Georgia,serif;letter-spacing:-.8px}
+nav a{color:#e8f2f1;text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+a{color:var(--accent);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #c77316;outline-offset:3px}
+.hero{padding:38px 0 26px;align-items:end;border-bottom:2px solid var(--ink)}
+.kicker,.colhead{font-size:11px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.kicker{color:var(--accent)}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font:normal clamp(35px,4vw,52px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:9px 0}
+h2{font-size:20px;letter-spacing:-.5px;line-height:1.25}
+p,small,#source{color:var(--muted)}
+small,#source,aside a,.sub{font-size:13px}
+#save{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;background:var(--accent);border:0;color:white;border-radius:4px;font-size:14px;font-weight:600}
+#save:hover{background:#004e47}
+.overview{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(290px,1fr);margin:28px 0 34px}
+.trend{padding-right:32px}
+aside{padding-left:30px;border-left:1px solid var(--rule)}
+#total{font-size:34px;letter-spacing:-1.5px;font-weight:600;line-height:1.25}
+#period{white-space:nowrap;font-weight:500;font-size:14px;color:var(--muted)}
+#chart{display:flex;gap:1%;height:202px;position:relative;margin:15px 0 12px;background:repeating-linear-gradient(to top,#e4ebed 0 1px,transparent 1px 25%) left top/100% 176px no-repeat}
+#chart button{border:0;background:transparent;flex:1;min-width:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:end;font-size:12px;color:var(--muted)}
+#chart button div{height:26px;padding-top:7px}
+#chart span{margin-bottom:5px;background:white;padding:0 2px}
+#chart i{display:block;width:68%;background:#7fa2b3;border-radius:2px 2px 0 0}
+#chart button:hover i{background:#365d75}
+#chart button[aria-pressed=true] i{background:var(--accent)}
+#chart button[aria-pressed=true]{color:var(--accent);font-weight:700}
+#chart button[aria-pressed=true] div{text-decoration:underline;text-underline-offset:4px}
+#month{margin:9px 0 5px}
+#change{display:block}
+#types{margin:16px 0}
+#types>div{border-top:1px solid var(--rule);font-size:14px;padding:7px 0}
+#metrics{color:var(--muted);font-size:13px;margin:10px 0}
+.problems{border-top:2px solid var(--ink);padding:25px 0}
+.problems .row{flex-wrap:wrap}
+.search{position:relative;display:flex;align-items:center;max-width:100%}
+.search svg{position:absolute;left:12px;color:var(--muted)}
+#filter{width:280px;max-width:100%;border:1px solid #9eaeb6;border-radius:4px;padding:9px 10px 9px 38px;font-size:14px}
+.colhead{background:var(--wash);border-block:1px solid var(--rule);padding:10px 12px;margin-top:18px}
+#labels{display:grid;grid-template-columns:42% 1fr 84px;align-items:center;background:linear-gradient(var(--rule),var(--rule)) bottom/100% 1px no-repeat}
+.line{grid-column:1/-1;min-height:44px;padding:10px 12px;border-bottom:1px solid #e4e9ea;font-size:14px}
+.line span{width:41%;overflow-wrap:anywhere}
+.bar{grid-column:2;position:relative;height:7px;background:var(--accent);pointer-events:none}
+#labels .line:hover{background:var(--wash)}
+.notes{margin-top:12px;flex-wrap:wrap;font-size:13px}
+footer{background:var(--wash);border-top:1px solid var(--rule);padding:25px 0 36px;margin-top:15px}
+footer p{max-width:850px;font-size:14px;margin:8px 0}
+footer h2{font-size:17px}
+@media(max-width:900px){
+.overview{display:block}.trend{padding-right:0}aside{margin-top:22px;background:var(--wash);padding:18px;border:0}
+#types{display:flex;flex-wrap:wrap;gap:12px 24px;margin:12px 0}#types>div{border:0;gap:9px;padding:0}
+.hero{flex-wrap:wrap;padding:24px 0 20px}.overview{margin:22px 0}
+}
+@media(max-width:610px){
+.wrap{width:92%}nav{min-height:57px}.brand{font-size:21px}nav a{font-size:12px}
+#chart button{font-size:11px}#chart button span{display:none}#chart button[aria-pressed=true] span{display:block}
+#chart{margin-top:16px}.trend .row{flex-wrap:wrap;gap:4px}
+#labels{grid-template-columns:60% 1fr 57px}.line span{width:60%}.line{font-size:13px;padding-inline:5px}
+.search,#filter{width:100%}#filter{font-size:16px}.colhead{padding-inline:5px}
+#total{font-size:30px}.hero p{font-size:14px}.notes{gap:6px}
+}
+@media(max-width:380px){#chart button{font-size:10px}.brand{font-size:18px}#chart{gap:0}}
+</style></head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg width="31" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path stroke="#78d6bb" stroke-width="3.5" d="M3 24V13m8 11V5m8 19V10m8 14V2"/></svg>Device Watch</div><a href="#method">Data &amp; methods ↓</a></nav></header>
+<main class="wrap">
+<div class="hero row"><div><div class="kicker">FDA product code &nbsp; LZG</div>
+<h1>Insulin pumps</h1><p>Adverse event reports received by the FDA</p></div>
+<button id="save"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Download CSV</button></div>
+<div class="overview">
+<section class="trend"><div class="row"><h2>Monthly reports</h2><span id="period"></span></div>
+<div id="total"></div><small id="asof"></small>
+<div id="chart" role="group" aria-label="Reports by month received. Use left and right arrows or Home and End."></div>
+<small>Select a month or use the arrow keys to compare reports.</small></section>
+<aside aria-live="polite"><div class="kicker">Selected month</div><h2 id="month"></h2><small id="change"></small>
+<div id="types"></div><p id="metrics"></p><a id="events">FDA event data ↗</a></aside>
+</div>
+<section class="problems"><div class="row"><div><h2>Top reported device problems</h2><p id="context" class="sub"></p></div>
+<label class="search"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="filter" type="search" aria-label="Filter problem labels" placeholder="Search problem labels"></label></div>
+<div class="colhead row"><span>Problem label</span><span>Reports</span></div>
+<div id="labels"></div>
+<div class="row notes"><small id="matches" role="status"></small><a id="problems">FDA problem data ↗</a></div></section>
+</main>
+<footer id="method"><div class="wrap"><h2>Data &amp; methods</h2><p id="source"></p>
+<p>Monthly counts include reports with a recorded event type for FDA product code LZG. A report can list several problems. Bars compare each label with the most reported label that month. A missing label may fall outside the top ten.</p>
+<p>Reports can be incomplete, delayed or duplicated. These counts cannot establish causation or failure rates.</p><a href="https://open.fda.gov/apis/device/event/">About openFDA device reports ↗</a></div></footer>
+<script>
+const data={"updated": "2026-12-09", "rows": [{"month": "2025-12", "events": {"Malfunction": 867, "Injury": 41}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10", "problems": {"Obstruction of Flow": 167, "Mechanical Problem": 113, "Unintended Movement": 112, "Loss of or Failure to Bond": 102, "Fluid/Blood Leak": 81, "Failure to Fire": 69, "Material Twisted/Bent": 63, "Insufficient Device Problem Information": 58, "Activation, Positioning or Separation Problem": 44, "Premature Activation": 35}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10", "metrics": {}}, {"month": "2026-01", "events": {"Malfunction": 828, "Injury": 25}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10", "problems": {"Obstruction of Flow": 190, "Unintended Movement": 147, "Loss of or Failure to Bond": 129, "Mechanical Problem": 95, "Material Twisted/Bent": 74, "Fluid/Blood Leak": 67, "Activation, Positioning or Separation Problem": 52, "Failure to Fire": 47, "Insufficient Device Problem Information": 39, "Key or Button Unresponsive/not Working": 24}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10", "metrics": {}}, {"month": "2026-02", "events": {"Malfunction": 683, "Injury": 34, "Death": 1}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 122, "Loss of or Failure to Bond": 110, "Obstruction of Flow": 97, "Activation, Positioning or Separation Problem": 79, "Fluid/Blood Leak": 73, "Failure to Fire": 67, "Material Twisted/Bent": 60, "Insufficient Device Problem Information": 47, "Mechanical Problem": 46, "Premature Activation": 29}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 826.3}}, {"month": "2026-03", "events": {"Malfunction": 826, "Injury": 50}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 164, "Loss of or Failure to Bond": 136, "Obstruction of Flow": 118, "Activation, Positioning or Separation Problem": 101, "Mechanical Problem": 81, "Material Twisted/Bent": 74, "Fluid/Blood Leak": 70, "Insufficient Device Problem Information": 65, "Failure to Fire": 56, "Difficult to Insert": 49}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 815.7}}, {"month": "2026-04", "events": {"Malfunction": 790, "Injury": 38, "Death": 1}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10", "problems": {"Obstruction of Flow": 128, "Unintended Movement": 115, "Loss of or Failure to Bond": 100, "Material Twisted/Bent": 94, "Mechanical Problem": 74, "Fluid/Blood Leak": 72, "Difficult to Insert": 66, "Activation, Positioning or Separation Problem": 63, "Insufficient Device Problem Information": 55, "Failure to Fire": 54}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 807.7}}, {"month": "2026-05", "events": {"Malfunction": 711, "Injury": 37, "Death": 1}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 147, "Loss of or Failure to Bond": 138, "Mechanical Problem": 116, "Obstruction of Flow": 93, "Material Twisted/Bent": 72, "Failure to Fire": 61, "Fluid/Blood Leak": 49, "Activation, Positioning or Separation Problem": 41, "Insufficient Device Problem Information": 41, "Material Integrity Problem": 39}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 818.0}}, {"month": "2026-06", "events": {"Malfunction": 990, "Injury": 85}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 219, "Loss of or Failure to Bond": 194, "Obstruction of Flow": 161, "Mechanical Problem": 146, "Fluid/Blood Leak": 134, "Material Twisted/Bent": 122, "Insufficient Device Problem Information": 90, "Activation, Positioning or Separation Problem": 64, "Failure to Fire": 57, "Difficult to Insert": 47}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 884.3}}, {"month": "2026-07", "events": {"Malfunction": 989, "Injury": 101, "Other": 9, "Death": 2}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 252, "Loss of or Failure to Bond": 231, "Fluid/Blood Leak": 123, "Insufficient Device Problem Information": 122, "Obstruction of Flow": 121, "Material Twisted/Bent": 103, "Mechanical Problem": 81, "Failure to Fire": 69, "Difficult to Insert": 55, "Material Integrity Problem": 54}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 975.0}}, {"month": "2026-08", "events": {"Malfunction": 834, "Injury": 52, "Other": 7}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 218, "Loss of or Failure to Bond": 209, "Obstruction of Flow": 105, "Activation, Positioning or Separation Problem": 99, "Fluid/Blood Leak": 85, "Material Twisted/Bent": 76, "Mechanical Problem": 67, "Insufficient Device Problem Information": 56, "Failure to Fire": 55, "Difficult to Insert": 34}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 1023.0}}, {"month": "2026-09", "events": {"Malfunction": 948, "Injury": 63, "Other": 3}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 212, "Loss of or Failure to Bond": 189, "Obstruction of Flow": 181, "Fluid/Blood Leak": 107, "Mechanical Problem": 102, "Activation, Positioning or Separation Problem": 83, "Material Twisted/Bent": 71, "Insufficient Device Problem Information": 67, "Failure to Fire": 42, "Difficult to Insert": 37}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 1002.7}}, {"month": "2026-10", "events": {"Malfunction": 708, "Injury": 33, "Other": 10, "Death": 1}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10", "problems": {"Unintended Movement": 154, "Obstruction of Flow": 153, "Loss of or Failure to Bond": 136, "Mechanical Problem": 80, "Fluid/Blood Leak": 61, "Material Twisted/Bent": 54, "Insufficient Device Problem Information": 38, "Activation, Positioning or Separation Problem": 36, "Difficult to Insert": 30, "Failure to Fire": 29}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 886.3}}, {"month": "2026-11", "events": {"Malfunction": 679, "Injury": 53, "Other": 4}, "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10", "problems": {"Obstruction of Flow": 126, "Unintended Movement": 115, "Loss of or Failure to Bond": 106, "Mechanical Problem": 103, "Insufficient Device Problem Information": 62, "Fluid/Blood Leak": 57, "Material Twisted/Bent": 53, "Activation, Positioning or Separation Problem": 41, "Difficult to Insert": 34, "Failure to Fire": 31}, "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LZG+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10", "metrics": {"Three-month average": 834.0}}]}, rows=data.rows, el=id=>document.getElementById(id),sum=r=>Object.values(r.events).reduce((a,b)=>a+b,0)
+const date=r=>new Date(r.month+'-01T12:00:00').toLocaleString('en-US',{month:'long',year:'numeric'})
+el('source').textContent='Source: FDA MAUDE via openFDA · Updated '+data.updated
+el('asof').textContent='FDA MAUDE · Updated '+new Date(data.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+el('period').textContent=[rows[0],rows.at(-1)].map(r=>date(r).slice(0,3)+' '+r.month.slice(0,4)).join(' – ')
+el('total').textContent=rows.reduce((n,r)=>n+sum(r),0).toLocaleString('en-US')+' reports'
+function add(parent,tag,text=''){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+let selected
+el('filter').oninput=()=>showProblems(selected)
+function select(r){
+ selected=r
+ el('context').textContent=date(r)+' · A report may include multiple labels.'
+ const index=rows.indexOf(r), previous=index>0?sum(rows[index-1]):null
+ for(const b of el('chart').children)b.setAttribute('aria-pressed',b.dataset.month===r.month)
+ el('change').textContent=index>0?'Change vs previous month: '+(sum(r)-previous>0?'+':'')+(sum(r)-previous).toLocaleString('en-US')+' reports':'Change vs previous month: first month in snapshot'
+ el('month').textContent=date(r)+' · '+sum(r)+' reports'
+ for(const k of ['events','problems'])el(k).href=r[k+'URL']
+ el('metrics').textContent=Object.entries(r.metrics||{}).map(([k,v])=>k+' · '+v.toLocaleString('en-US')+' reports').join('   |   ')
+ el('types').replaceChildren()
+ for(const [k,v] of Object.entries(r.events))add(add(el('types'),'div',k),'b',v)
+ showProblems(r)
+}
+function showProblems(r){
+ el('labels').replaceChildren()
+ const term=(el('filter').value||'').trim().toLowerCase()
+ const entries=Object.entries(r.problems)
+ const visible=entries.filter(([label])=>label.toLowerCase().includes(term))
+ el('matches').textContent=visible.length?visible.length+' of '+entries.length+' labels shown':'No matches among this month’s top labels.'
+ for(const [rowIndex,[k,v]] of visible.entries()){
+ const line=add(el('labels'),'div');line.style.gridRow=rowIndex+1;line.className='line';add(line,'span',k);add(line,'b',v)
+ const bar=add(el('labels'),'div');bar.className='bar';bar.style.gridRow=line.style.gridRow;bar.style.width=100*v/Math.max(...Object.values(r.problems))+'%'
+ }}
+for(const r of rows){
+ const b=add(el('chart'),'button');b.title=date(r)+' · '+sum(r);b.dataset.month=r.month;b.onclick=()=>select(r)
+ add(b,'span',sum(r).toLocaleString('en-US'));add(b,'i').style.height=145*sum(r)/Math.max(...rows.map(sum))+'px';add(b,'div',date(r).slice(0,3))}
+select(rows.at(-1))
+function moveMonth(event){
+ const buttons=[...el('chart').children], current=buttons.indexOf(document.activeElement)
+ if(current<0)return
+ let next=null
+ if(event.key==='ArrowLeft')next=Math.max(0,current-1)
+ if(event.key==='ArrowRight')next=Math.min(buttons.length-1,current+1)
+ if(event.key==='Home')next=0
+ if(event.key==='End')next=buttons.length-1
+ if(next===null)return
+ event.preventDefault()
+ buttons[next].focus()
+ buttons[next].click()
+}
+if(el('chart').addEventListener)el('chart').addEventListener('keydown',moveMonth)
+el('save').onclick=()=>{
+ const lines=['month,category,label,count']
+ for(const r of rows)for(const k of ['events','problems'])for(const [label,n] of Object.entries(r[k]))lines.push([r.month,k,'"'+label.replaceAll('"','""')+'"',n].join(','))
+ const a=document.createElement('a');a.download='LZG-'+data.updated+'.csv';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script></body></html>
