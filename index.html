@@ -77,19 +77,43 @@ footer h2{font-size:17px}
 @media(max-width:380px){#chart button{font-size:10px}.brand{font-size:18px}#chart{gap:0}}
 
 nav{flex-wrap:wrap;padding-block:12px}
+
 .picker{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:14px}
-#device{font:inherit;font-weight:600;background:#fff;color:var(--ink);border:1px solid #abbcc4;border-radius:4px;padding:9px 11px;min-width:215px;max-width:min(34vw,365px)}
+.lookup{position:relative;width:clamp(275px,34vw,390px);color:var(--ink)}
+#deviceSearch{width:100%;font:inherit;font-weight:600;line-height:1.5;border:1px solid #abbcc4;background:white;border-radius:4px;padding:9px 32px 9px 36px;text-overflow:ellipsis}
+#deviceSearch:focus{outline:2px solid #73dac2;outline-offset:2px}
+.lookup svg{position:absolute;pointer-events:none;top:13px;color:#4d6674}
+.glass{left:11px}.chevron{right:10px}
+.lookup:has([aria-expanded="true"]) .chevron{transform:rotate(180deg)}
+#menu{position:absolute;top:calc(100% + 7px);right:0;z-index:5;background:white;border:1px solid #c5d2d8;border-radius:6px;box-shadow:0 8px 25px #102b3a26;overflow:hidden;width:max(100%,360px)}
+#options{overflow-y:auto;max-height:min(430px,54dvh);overscroll-behavior:contain}
+#options [role=option]{display:flex;align-items:center;gap:10px;line-height:1.35;min-height:42px;padding:9px 13px;cursor:pointer;overflow-wrap:anywhere}
+#options [role=option] span{flex:1}
+#options [role=option] b{font:12px monospace;color:#506675}
+#options [role=option][aria-selected=true]{color:var(--accent);font-weight:650}
+#options [role=option][aria-selected=true] span:after{content:' ✓'}
+#options .highlight,#options [role=option]:hover{background:#e2f3ef;box-shadow:inset 3px 0 var(--accent)}
+.groupTitle{background:#f2f5f6;padding:7px 13px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#435b69}
+#deviceCount{padding:9px 13px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}
 nav a{margin-left:10px}
 #scope{max-width:680px;margin-top:4px;font-size:14px}
 .hero>div{min-width:0}
-@media(max-width:760px){.picker{order:3;width:100%;margin:0}#device{flex:1;min-width:0;max-width:100%;font-size:16px}nav{gap:12px}nav a{margin:0}}
+@media(max-width:760px){.picker{order:3;width:100%;margin:0}.lookup{flex:1;min-width:0;font-size:16px}#menu{width:92vw}#options{max-height:min(46dvh,380px)}nav{gap:12px}nav a{margin:0}}
 @media(max-width:690px){#chart button:not([aria-pressed=true]) span{display:none}}
 #heading{overflow-wrap:anywhere}
 #catalogStatus{font-size:14px;color:#735018}
 #catalogStatus:not(:empty){padding-top:12px}
 </style></head>
 <body>
-<header><nav class="wrap"><div class="brand"><svg width="31" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path stroke="#78d6bb" stroke-width="3.5" d="M3 24V13m8 11V5m8 19V10m8 14V2"/></svg>Device Watch</div><label class="picker" for="device">Device<select id="device"></select></label><a href="#method">Data &amp; methods ↓</a></nav></header>
+<header><nav class="wrap"><div class="brand"><svg width="31" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path stroke="#78d6bb" stroke-width="3.5" d="M3 24V13m8 11V5m8 19V10m8 14V2"/></svg>Device Watch</div><div class="picker">
+<label for="deviceSearch">Device</label>
+<div class="lookup">
+<input type="hidden" id="device">
+<svg class="glass" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+<input id="deviceSearch" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options" placeholder="Name, category or FDA code" autocomplete="off" spellcheck="false">
+<svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+<div id="menu" hidden><div id="options" role="listbox" aria-label="Medical devices"></div><div id="deviceCount" role="status"></div></div>
+</div></div><a href="#method">Data &amp; methods ↓</a></nav></header>
 <main class="wrap"><div id="catalogStatus" role="status"></div>
 <div class="hero row"><div><div class="kicker">FDA product code &nbsp; <span id="code"></span></div>
 <h1 id="heading"></h1><p>Adverse event reports received by the FDA</p><p id="scope"></p></div>
@@ -117,12 +141,108 @@ const date=r=>new Date(r.month+'-01T12:00:00').toLocaleString('en-US',{month:'lo
 const devices=[data,...data.others]
 let active,rows,selected
 const picker=el('device')
-for(const group of devices)add(picker,'option',group.name+' ('+group.code+')').value=group.code
+const search=el('deviceSearch'), menu=el('menu'), options=el('options')
+const listing=new Map(devices.map(d=>[d.code,d]))
+const aliases={DQA:'pulse oxygen saturation spo2',CBK:'respirator ventilation',LPH:'hip replacement',JWH:'knee replacement',LZG:'diabetes'}
+const labelFor=d=>d.name+' ('+d.code+')'
+function category(d){
+ const name=d.name.toLowerCase()
+ if(/infusion|insulin pump/.test(name))return 'Infusion'
+ if(/ventilator|oximeter|respiratory|breathing|airway/.test(name))return 'Respiratory & monitoring'
+ if(/knee|hip implant|orthop|prosthesis, hip/.test(name))return 'Orthopedics'
+ return d.specialty||'Other devices'
+}
+function matchesFor(query){
+ const terms=query.trim().toLowerCase().split(/\s+/)
+ return [...listing.values()].filter(d=>{
+  const haystack=[d.code,d.name,category(d),d.specialty,d.scope,aliases[d.code]].join(' ').toLowerCase()
+  return terms.every(t=>haystack.includes(t))
+ }).sort((a,b)=>category(a).localeCompare(category(b))||a.name.localeCompare(b.name)||a.code.localeCompare(b.code))
+}
+let choices=[],cursor=-1
+function pointTo(i){
+ if(cursor>=0)choices[cursor].className=''
+ cursor=i
+ if(i<0){search.removeAttribute('aria-activedescendant');return}
+ const option=choices[i]
+ option.className='highlight'
+ search.setAttribute('aria-activedescendant',option.id)
+ option.scrollIntoView({block:'nearest'})
+}
+function drawOptions(){
+ const results=matchesFor(search.value)
+ options.replaceChildren()
+ cursor=-1
+ let section,last
+ choices=results.map(d=>{
+  const cat=category(d)
+  if(last!==cat){
+   last=cat
+   section=add(options,'div')
+   section.setAttribute('role','group')
+   section.setAttribute('aria-label',cat)
+   const heading=add(section,'div',cat)
+   heading.className='groupTitle'
+   heading.setAttribute('aria-hidden','true')
+  }
+  const item=add(section,'div')
+  item.id='choice-'+d.code
+  item.setAttribute('role','option')
+  item.setAttribute('aria-selected',d.code===active.code)
+  add(item,'span',d.name)
+  add(item,'b',d.code)
+  item.onmousedown=e=>e.preventDefault()
+  item.onclick=()=>{closePicker();search.value=labelFor(d);choose(d.code)}
+  return item
+ })
+ el('deviceCount').textContent=results.length?results.length+' of '+listing.size+' devices':'No devices found. Try another name or FDA code.'
+ options.scrollTop=0
+ pointTo(search.value.trim()&&choices.length?0:-1)
+}
+function openPicker(){
+ if(!menu.hidden)return
+ search.value=''
+ menu.hidden=false
+ search.setAttribute('aria-expanded','true')
+ drawOptions()
+}
+function closePicker(){
+ menu.hidden=true
+ search.setAttribute('aria-expanded','false')
+ search.removeAttribute('aria-activedescendant')
+ search.value=labelFor(active)
+}
+search.onfocus=openPicker
+search.onclick=openPicker
+search.oninput=()=>{
+ menu.hidden=false
+ search.setAttribute('aria-expanded','true')
+ drawOptions()
+}
+search.onblur=closePicker
+search.onkeydown=e=>{
+ if(e.isComposing)return
+ if(menu.hidden&&e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey)openPicker()
+ if(e.key==='Escape'){e.preventDefault();closePicker();return}
+ if(e.key==='Enter'){
+  e.preventDefault()
+  if(menu.hidden)openPicker()
+  else if(cursor>=0)choices[cursor].click()
+  return
+ }
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return
+ e.preventDefault()
+ openPicker()
+ const n=choices.length
+ if(n)pointTo(e.key==='ArrowDown'?(cursor+1)%n:cursor<=0?n-1:cursor-1)
+}
+menu.hidden=true
 function switchDevice(code){
  active=devices.find(d=>d.code===code)||data
  const release=active
  rows=active.rows
  picker.value=active.code
+ if(menu.hidden)search.value=labelFor(active)
  el('code').textContent=active.code
  el('heading').textContent=active.name
  document.title=active.name+' | Device Watch'
@@ -157,6 +277,7 @@ async function choose(code){
   }catch{
    if(ticket===revision){
     picker.value=active.code
+    if(menu.hidden)search.value=labelFor(active)
     el('catalogStatus').textContent='Could not load '+code+'. Showing '+active.name+'. Try again shortly.'
    }
    return
@@ -183,8 +304,9 @@ async function loadCatalog(requested){
   for(const [code,meta] of Object.entries(extra).sort((a,b)=>a[1].name.localeCompare(b[1].name))){
    if(!/^[A-Z]{3}$/.test(code)||devices.some(d=>d.code===code))continue
    catalog.set(code,meta)
-   add(picker,'option',meta.name+' ('+code+')').value=code
+   listing.set(code,{...meta,code})
   }
+  if(!menu.hidden)drawOptions()
   if(start===revision&&catalog.has(requested))await choose(requested)
   else if(start===revision&&requested&&!devices.some(d=>d.code===requested))el('catalogStatus').textContent='Unknown device code. Showing insulin pumps.'
  }catch{
