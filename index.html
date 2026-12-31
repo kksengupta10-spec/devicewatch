@@ -711,7 +711,7 @@ function researchApp(){
  function modelStudy(){
   const lag=Number(el('lag').value),days=Number(el('horizon').value),key=el('product').value
   const products=productReplay(lag,days).filter(p=>!key||key===p.model)
-  el('coverage').textContent=new Set(products.map(p=>p.id)).size+' recall events · '+products.length+' model numbers · 2021–25'
+  el('coverage').textContent=new Set(products.map(p=>p.id)).size+' recall events · '+new Set(products.map(p=>p.model)).size+' distinct model IDs · 2021–25'
   el('more').hidden=true
   add(canvas,'h2','Did narrower signals flag more recalls?')
   const comparison=table(['Comparison','Eligible recalls','Code flags','Narrower flags','Extra cases','Missed vs code'])
