@@ -1,0 +1,309 @@
+{
+  "code": "DTB",
+  "name": "Permanent Pacemaker Electrode",
+  "scope": "Permanent Pacemaker Electrode",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 1035,
+        "Injury": 758,
+        "Death": 26
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 495,
+        "Over-Sensing": 315,
+        "Adverse Event Without Identified Device or Use Problem": 282,
+        "High Capture Threshold": 281,
+        "Pacing Problem": 262,
+        "High impedance": 185,
+        "Signal Artifact/Noise": 138,
+        "Failure to Capture": 129,
+        "Impedance Problem": 101,
+        "Electrical /Electronic Property Problem": 90
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 1281,
+        "Injury": 869,
+        "Death": 15
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 667,
+        "Over-Sensing": 365,
+        "Pacing Problem": 333,
+        "High Capture Threshold": 316,
+        "Adverse Event Without Identified Device or Use Problem": 304,
+        "High impedance": 190,
+        "Device Dislodged or Dislocated": 161,
+        "Signal Artifact/Noise": 147,
+        "Failure to Capture": 134,
+        "Impedance Problem": 117
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 1133,
+        "Injury": 752,
+        "Death": 16
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 594,
+        "Over-Sensing": 329,
+        "Pacing Problem": 320,
+        "Adverse Event Without Identified Device or Use Problem": 296,
+        "High Capture Threshold": 258,
+        "High impedance": 169,
+        "Signal Artifact/Noise": 147,
+        "Failure to Capture": 114,
+        "Device Dislodged or Dislocated": 103,
+        "Electrical /Electronic Property Problem": 93
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1961.7
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 1386,
+        "Injury": 830,
+        "Death": 13
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 730,
+        "Pacing Problem": 400,
+        "Over-Sensing": 393,
+        "High Capture Threshold": 315,
+        "Adverse Event Without Identified Device or Use Problem": 307,
+        "High impedance": 197,
+        "Signal Artifact/Noise": 169,
+        "Failure to Capture": 164,
+        "Device Dislodged or Dislocated": 134,
+        "Impedance Problem": 109
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2098.3
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 1487,
+        "Injury": 966,
+        "Death": 18
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 726,
+        "Over-Sensing": 450,
+        "Pacing Problem": 416,
+        "High Capture Threshold": 375,
+        "Adverse Event Without Identified Device or Use Problem": 363,
+        "High impedance": 209,
+        "Signal Artifact/Noise": 194,
+        "Failure to Capture": 184,
+        "Device Dislodged or Dislocated": 144,
+        "Low impedance": 115
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2200.3
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 1451,
+        "Injury": 867,
+        "Death": 23
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 694,
+        "Over-Sensing": 434,
+        "Pacing Problem": 420,
+        "High Capture Threshold": 359,
+        "Adverse Event Without Identified Device or Use Problem": 354,
+        "High impedance": 181,
+        "Signal Artifact/Noise": 172,
+        "Device Dislodged or Dislocated": 118,
+        "Failure to Capture": 117,
+        "Low impedance": 105
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2347.0
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 1433,
+        "Injury": 827,
+        "Death": 14
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 718,
+        "Over-Sensing": 448,
+        "Pacing Problem": 406,
+        "High Capture Threshold": 358,
+        "Adverse Event Without Identified Device or Use Problem": 288,
+        "Signal Artifact/Noise": 182,
+        "High impedance": 178,
+        "Failure to Capture": 130,
+        "Device Dislodged or Dislocated": 128,
+        "Electrical /Electronic Property Problem": 116
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2362.0
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 1327,
+        "Injury": 803,
+        "Death": 8
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 647,
+        "Over-Sensing": 404,
+        "Pacing Problem": 371,
+        "Adverse Event Without Identified Device or Use Problem": 337,
+        "High Capture Threshold": 323,
+        "Signal Artifact/Noise": 171,
+        "High impedance": 167,
+        "Device Dislodged or Dislocated": 131,
+        "Failure to Capture": 126,
+        "Low impedance": 106
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2251.0
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 1177,
+        "Injury": 791,
+        "Death": 5,
+        "Other": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 555,
+        "Over-Sensing": 344,
+        "Adverse Event Without Identified Device or Use Problem": 334,
+        "Pacing Problem": 305,
+        "High Capture Threshold": 293,
+        "High impedance": 191,
+        "Signal Artifact/Noise": 159,
+        "Device Dislodged or Dislocated": 145,
+        "Failure to Capture": 120,
+        "Electrical /Electronic Property Problem": 93
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2129.7
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 1384,
+        "Injury": 692,
+        "Other": 24,
+        "Death": 16
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 631,
+        "Over-Sensing": 379,
+        "Pacing Problem": 359,
+        "Adverse Event Without Identified Device or Use Problem": 309,
+        "High Capture Threshold": 292,
+        "High impedance": 185,
+        "Signal Artifact/Noise": 182,
+        "Failure to Capture": 144,
+        "Device Dislodged or Dislocated": 117,
+        "Capturing Problem": 102
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2077.0
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 1323,
+        "Injury": 801,
+        "Other": 99,
+        "Death": 14
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 691,
+        "Over-Sensing": 429,
+        "Pacing Problem": 381,
+        "Adverse Event Without Identified Device or Use Problem": 359,
+        "High Capture Threshold": 329,
+        "Signal Artifact/Noise": 163,
+        "High impedance": 155,
+        "Failure to Capture": 146,
+        "Device Dislodged or Dislocated": 128,
+        "Low impedance": 119
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2110.0
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 1400,
+        "Injury": 739,
+        "Other": 23,
+        "Death": 10
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Under-Sensing": 700,
+        "Pacing Problem": 409,
+        "Over-Sensing": 377,
+        "High Capture Threshold": 331,
+        "Adverse Event Without Identified Device or Use Problem": 297,
+        "Signal Artifact/Noise": 185,
+        "High impedance": 173,
+        "Failure to Capture": 131,
+        "Low impedance": 116,
+        "Device Dislodged or Dislocated": 106
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DTB+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2175.0
+      }
+    }
+  ],
+  "specialty": "Cardiovascular"
+}
