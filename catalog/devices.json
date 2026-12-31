@@ -17,5 +17,10 @@
     "name": "Sensor, Glucose, Invasive",
     "updated": "2026-12-09",
     "specialty": "Unknown"
+  },
+  "DTB": {
+    "name": "Permanent Pacemaker Electrode",
+    "updated": "2026-12-09",
+    "specialty": "Cardiovascular"
   }
 }
