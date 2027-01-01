@@ -22,5 +22,10 @@
     "name": "Permanent Pacemaker Electrode",
     "updated": "2026-12-09",
     "specialty": "Cardiovascular"
+  },
+  "KRA": {
+    "name": "Catheter, Continuous Flush",
+    "updated": "2026-12-09",
+    "specialty": "Cardiovascular"
   }
 }
