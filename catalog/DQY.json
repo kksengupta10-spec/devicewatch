@@ -1,0 +1,309 @@
+{
+  "code": "DQY",
+  "name": "Catheter, Percutaneous",
+  "scope": "Catheter, Percutaneous",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 197,
+        "Injury": 79,
+        "Death": 5
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 61,
+        "Leak/Splash": 24,
+        "Difficult to Remove": 21,
+        "Material Twisted/Bent": 17,
+        "Break": 16,
+        "Deformation Due to Compressive Stress": 16,
+        "Detachment of Device or Device Component": 13,
+        "Material Separation": 13,
+        "Material Integrity Problem": 12,
+        "Fracture": 10
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 159,
+        "Injury": 57,
+        "Death": 9
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 46,
+        "Material Twisted/Bent": 28,
+        "Difficult to Remove": 21,
+        "Break": 15,
+        "Leak/Splash": 12,
+        "Deformation Due to Compressive Stress": 11,
+        "Material Integrity Problem": 10,
+        "Material Separation": 9,
+        "Detachment of Device or Device Component": 8,
+        "Material Rupture": 8
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 201,
+        "Injury": 71,
+        "Death": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 47,
+        "Difficult to Remove": 47,
+        "Material Twisted/Bent": 29,
+        "Leak/Splash": 22,
+        "Difficult to Insert": 17,
+        "Material Separation": 16,
+        "Break": 15,
+        "Fracture": 14,
+        "Material Integrity Problem": 10,
+        "Deformation Due to Compressive Stress": 9
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 260.7
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 221,
+        "Injury": 82,
+        "Death": 10
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 64,
+        "Difficult to Remove": 44,
+        "Leak/Splash": 27,
+        "Break": 23,
+        "Fracture": 21,
+        "Difficult to Insert": 16,
+        "Material Separation": 14,
+        "Deformation Due to Compressive Stress": 13,
+        "Detachment of Device or Device Component": 13,
+        "Material Twisted/Bent": 12
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 271.3
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 209,
+        "Injury": 77,
+        "Death": 3
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 58,
+        "Difficult to Remove": 33,
+        "Leak/Splash": 30,
+        "Break": 22,
+        "Detachment of Device or Device Component": 17,
+        "Material Twisted/Bent": 17,
+        "Material Deformation": 15,
+        "Difficult to Insert": 14,
+        "Air/Gas in Device": 13,
+        "Material Separation": 13
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 292.7
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 210,
+        "Injury": 71,
+        "Death": 7
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 44,
+        "Difficult to Remove": 36,
+        "Leak/Splash": 31,
+        "Break": 23,
+        "Material Rupture": 18,
+        "Material Twisted/Bent": 16,
+        "Material Integrity Problem": 15,
+        "Detachment of Device or Device Component": 12,
+        "Air/Gas in Device": 11,
+        "Material Deformation": 11
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 296.7
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 215,
+        "Injury": 66,
+        "Death": 8
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 49,
+        "Material Rupture": 23,
+        "Leak/Splash": 21,
+        "Deformation Due to Compressive Stress": 19,
+        "Difficult to Remove": 19,
+        "Material Integrity Problem": 16,
+        "Material Separation": 16,
+        "Break": 13,
+        "Insufficient Device Problem Information": 13,
+        "Difficult to Advance": 11
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 288.7
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 200,
+        "Injury": 84,
+        "Death": 5
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 57,
+        "Material Twisted/Bent": 30,
+        "Break": 19,
+        "Detachment of Device or Device Component": 19,
+        "Material Separation": 19,
+        "Leak/Splash": 16,
+        "Fracture": 15,
+        "Device Damaged Prior to Use": 14,
+        "Crack": 12,
+        "Difficult to Remove": 12
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 288.7
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 205,
+        "Injury": 64,
+        "Death": 3,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 37,
+        "Break": 29,
+        "Leak/Splash": 27,
+        "Deformation Due to Compressive Stress": 24,
+        "Material Integrity Problem": 20,
+        "Difficult to Remove": 19,
+        "Fracture": 18,
+        "Material Separation": 18,
+        "Detachment of Device or Device Component": 16,
+        "Physical Resistance/Sticking": 15
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 283.7
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 195,
+        "Injury": 80,
+        "Death": 7,
+        "Other": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 70,
+        "Leak/Splash": 30,
+        "Detachment of Device or Device Component": 23,
+        "Material Integrity Problem": 20,
+        "Deformation Due to Compressive Stress": 18,
+        "Break": 17,
+        "Air/Gas in Device": 14,
+        "Fracture": 14,
+        "Material Twisted/Bent": 13,
+        "Difficult to Remove": 12
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 282.0
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 168,
+        "Injury": 57,
+        "Other": 5,
+        "Death": 3
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 41,
+        "Leak/Splash": 26,
+        "Break": 20,
+        "Material Twisted/Bent": 18,
+        "Material Split, Cut or Torn": 16,
+        "Device Damaged Prior to Use": 13,
+        "Detachment of Device or Device Component": 12,
+        "Accessory Incompatible": 11,
+        "Deformation Due to Compressive Stress": 11,
+        "Material Integrity Problem": 10
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 263.3
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 198,
+        "Injury": 85,
+        "Death": 6,
+        "Other": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 57,
+        "Break": 30,
+        "Material Integrity Problem": 26,
+        "Leak/Splash": 24,
+        "Deformation Due to Compressive Stress": 18,
+        "Material Separation": 18,
+        "Detachment of Device or Device Component": 16,
+        "Accessory Incompatible": 15,
+        "Fracture": 14,
+        "Air/Gas in Device": 12
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:DQY+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 269.3
+      }
+    }
+  ],
+  "specialty": "Cardiovascular"
+}
