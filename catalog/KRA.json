@@ -1,0 +1,305 @@
+{
+  "code": "KRA",
+  "name": "Catheter, Continuous Flush",
+  "scope": "Catheter, Continuous Flush",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 38,
+        "Injury": 9,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Physical Resistance/Sticking": 12,
+        "Retraction Problem": 11,
+        "Break": 6,
+        "Detachment of Device or Device Component": 6,
+        "Adverse Event Without Identified Device or Use Problem": 5,
+        "Burst Container or Vessel": 3,
+        "Device Damaged by Another Device": 3,
+        "Disconnection": 3,
+        "Fluid/Blood Leak": 3,
+        "Material Deformation": 3
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 38,
+        "Injury": 3
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Retraction Problem": 11,
+        "Physical Resistance/Sticking": 8,
+        "Break": 7,
+        "Adverse Event Without Identified Device or Use Problem": 4,
+        "Burst Container or Vessel": 4,
+        "Difficult to Advance": 3,
+        "Fracture": 3,
+        "Material Deformation": 3,
+        "Material Separation": 3,
+        "Compatibility Problem": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 41,
+        "Injury": 1,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Break": 10,
+        "Physical Resistance/Sticking": 5,
+        "Detachment of Device or Device Component": 4,
+        "Retraction Problem": 4,
+        "Adverse Event Without Identified Device or Use Problem": 3,
+        "Burst Container or Vessel": 3,
+        "Deformation Due to Compressive Stress": 3,
+        "Disconnection": 3,
+        "Entrapment of Device": 3,
+        "No Apparent Adverse Event": 3
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 44.0
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 43,
+        "Injury": 13,
+        "Death": 6
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 18,
+        "Physical Resistance/Sticking": 12,
+        "Retraction Problem": 12,
+        "Break": 7,
+        "Leak/Splash": 7,
+        "Material Deformation": 4,
+        "Packaging Problem": 4,
+        "Detachment of Device or Device Component": 3,
+        "Device Damaged by Another Device": 3,
+        "Burst Container or Vessel": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 48.7
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 43,
+        "Injury": 7,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Physical Resistance/Sticking": 15,
+        "Adverse Event Without Identified Device or Use Problem": 10,
+        "Leak/Splash": 9,
+        "Break": 8,
+        "Material Deformation": 5,
+        "Retraction Problem": 5,
+        "Burst Container or Vessel": 3,
+        "Device Damaged by Another Device": 3,
+        "Detachment of Device or Device Component": 2,
+        "Difficult to Remove": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 52.0
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 69,
+        "Injury": 5,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Physical Resistance/Sticking": 14,
+        "Fracture": 10,
+        "Retraction Problem": 10,
+        "Break": 9,
+        "Entrapment of Device": 9,
+        "Detachment of Device or Device Component": 7,
+        "Adverse Event Without Identified Device or Use Problem": 6,
+        "Difficult to Advance": 6,
+        "Material Deformation": 6,
+        "Material Separation": 5
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 62.7
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 118,
+        "Injury": 18,
+        "Death": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Physical Resistance/Sticking": 31,
+        "Break": 24,
+        "Adverse Event Without Identified Device or Use Problem": 23,
+        "Fluid/Blood Leak": 15,
+        "Leak/Splash": 15,
+        "Fracture": 14,
+        "Material Twisted/Bent": 13,
+        "Detachment of Device or Device Component": 11,
+        "Entrapment of Device": 10,
+        "Retraction Problem": 7
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 88.7
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 82,
+        "Injury": 13,
+        "Death": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Break": 29,
+        "Physical Resistance/Sticking": 19,
+        "Material Deformation": 9,
+        "Adverse Event Without Identified Device or Use Problem": 8,
+        "Retraction Problem": 8,
+        "Fluid/Blood Leak": 7,
+        "Leak/Splash": 6,
+        "Material Twisted/Bent": 5,
+        "Burst Container or Vessel": 4,
+        "Difficult to Remove": 3
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 104.7
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 69,
+        "Injury": 15,
+        "Death": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 20,
+        "Break": 19,
+        "Physical Resistance/Sticking": 17,
+        "Leak/Splash": 9,
+        "Burst Container or Vessel": 8,
+        "Collapse": 7,
+        "Material Deformation": 7,
+        "Retraction Problem": 7,
+        "Fracture": 6,
+        "Device Damaged by Another Device": 5
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 109.0
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 63,
+        "Injury": 15,
+        "Death": 4,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Adverse Event Without Identified Device or Use Problem": 18,
+        "Physical Resistance/Sticking": 18,
+        "Break": 14,
+        "Difficult to Advance": 8,
+        "Difficult to Remove": 6,
+        "Burst Container or Vessel": 5,
+        "Entrapment of Device": 5,
+        "Fracture": 5,
+        "Material Deformation": 5,
+        "Device Damaged by Another Device": 4
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 90.0
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 69,
+        "Injury": 9,
+        "Death": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Physical Resistance/Sticking": 14,
+        "Contamination": 11,
+        "Adverse Event Without Identified Device or Use Problem": 9,
+        "Break": 7,
+        "Fracture": 7,
+        "Retraction Problem": 7,
+        "Detachment of Device or Device Component": 5,
+        "Difficult to Advance": 5,
+        "High Readings": 5,
+        "Burst Container or Vessel": 4
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 83.7
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 52,
+        "Injury": 9,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Physical Resistance/Sticking": 21,
+        "Retraction Problem": 13,
+        "Break": 9,
+        "Detachment of Device or Device Component": 6,
+        "Adverse Event Without Identified Device or Use Problem": 4,
+        "Entrapment of Device": 3,
+        "Fracture": 3,
+        "Material Deformation": 3,
+        "No Apparent Adverse Event": 3,
+        "Burst Container or Vessel": 2
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:KRA+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 75.0
+      }
+    }
+  ],
+  "specialty": "Cardiovascular"
+}
