@@ -27,5 +27,10 @@
     "name": "Catheter, Continuous Flush",
     "updated": "2026-12-09",
     "specialty": "Cardiovascular"
+  },
+  "DQY": {
+    "name": "Catheter, Percutaneous",
+    "updated": "2026-12-09",
+    "specialty": "Cardiovascular"
   }
 }
