@@ -1,0 +1,300 @@
+{
+  "code": "FDT",
+  "name": "Duodenoscope And Accessories, Flexible/Rigid",
+  "scope": "Duodenoscope And Accessories, Flexible/Rigid",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 632,
+        "Injury": 19,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Peeled/Delaminated": 240,
+        "Crack": 99,
+        "Failure to Clean Adequately": 91,
+        "Detachment of Device or Device Component": 38,
+        "Break": 32,
+        "Corroded": 31,
+        "Degraded": 28,
+        "Melted": 23,
+        "Device Reprocessing Problem": 22,
+        "Thermal Decomposition of Device": 19
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 938,
+        "Injury": 15
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Peeled/Delaminated": 336,
+        "Crack": 169,
+        "Failure to Clean Adequately": 128,
+        "Degraded": 60,
+        "Corroded": 56,
+        "Device Reprocessing Problem": 38,
+        "Microbial Contamination of Device": 35,
+        "Detachment of Device or Device Component": 34,
+        "Break": 31,
+        "Material Fragmentation": 31
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 633,
+        "Injury": 10
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Peeled/Delaminated": 177,
+        "Failure to Clean Adequately": 125,
+        "Crack": 119,
+        "Device Reprocessing Problem": 42,
+        "Corroded": 41,
+        "Degraded": 37,
+        "Detachment of Device or Device Component": 29,
+        "Material Split, Cut or Torn": 29,
+        "Break": 28,
+        "Residue After Decontamination": 21
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 749.3
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 577,
+        "Injury": 19
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Peeled/Delaminated": 174,
+        "Crack": 104,
+        "Degraded": 69,
+        "Failure to Clean Adequately": 66,
+        "Detachment of Device or Device Component": 44,
+        "Residue After Decontamination": 35,
+        "Device Reprocessing Problem": 31,
+        "Corroded": 28,
+        "Thermal Decomposition of Device": 17,
+        "Break": 15
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 730.7
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 880,
+        "Injury": 12
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Crack": 205,
+        "Peeled/Delaminated": 171,
+        "Failure to Clean Adequately": 112,
+        "Device Reprocessing Problem": 89,
+        "Degraded": 78,
+        "Detachment of Device or Device Component": 75,
+        "Residue After Decontamination": 70,
+        "Material Fragmentation": 53,
+        "Corroded": 52,
+        "Break": 43
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 710.3
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 1061,
+        "Injury": 11,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Crack": 304,
+        "Detachment of Device or Device Component": 145,
+        "Degraded": 139,
+        "Peeled/Delaminated": 112,
+        "Failure to Clean Adequately": 111,
+        "Device Reprocessing Problem": 105,
+        "Material Fragmentation": 80,
+        "Corroded": 71,
+        "Residue After Decontamination": 43,
+        "Break": 36
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 853.7
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 1017,
+        "Injury": 24,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Crack": 281,
+        "Detachment of Device or Device Component": 167,
+        "Device Reprocessing Problem": 133,
+        "Degraded": 119,
+        "Failure to Clean Adequately": 90,
+        "Residue After Decontamination": 81,
+        "Corroded": 74,
+        "Material Fragmentation": 69,
+        "Peeled/Delaminated": 59,
+        "Material Puncture/Hole": 58
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1002.3
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 870,
+        "Injury": 15,
+        "Death": 2,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Crack": 236,
+        "Degraded": 102,
+        "Detachment of Device or Device Component": 100,
+        "Device Reprocessing Problem": 88,
+        "Failure to Clean Adequately": 77,
+        "Peeled/Delaminated": 73,
+        "Material Fragmentation": 72,
+        "Residue After Decontamination": 64,
+        "Material Puncture/Hole": 48,
+        "Corroded": 37
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1001.0
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 1054,
+        "Injury": 4,
+        "Death": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Crack": 256,
+        "Detachment of Device or Device Component": 201,
+        "Peeled/Delaminated": 168,
+        "Device Reprocessing Problem": 133,
+        "Failure to Clean Adequately": 132,
+        "Degraded": 115,
+        "Residue After Decontamination": 55,
+        "Corroded": 54,
+        "No Apparent Adverse Event": 48,
+        "Material Fragmentation": 44
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 996.3
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 1063,
+        "Injury": 7,
+        "Death": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Detachment of Device or Device Component": 220,
+        "Crack": 203,
+        "Peeled/Delaminated": 175,
+        "Failure to Clean Adequately": 174,
+        "Degraded": 100,
+        "Device Reprocessing Problem": 96,
+        "Corroded": 86,
+        "Material Fragmentation": 64,
+        "Material Separation": 60,
+        "Residue After Decontamination": 45
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1006.3
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 789,
+        "Injury": 11
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Crack": 162,
+        "Detachment of Device or Device Component": 141,
+        "Failure to Clean Adequately": 118,
+        "Peeled/Delaminated": 109,
+        "Device Reprocessing Problem": 104,
+        "Degraded": 102,
+        "Corroded": 60,
+        "Material Fragmentation": 44,
+        "Residue After Decontamination": 28,
+        "Material Puncture/Hole": 27
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 977.0
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 800,
+        "Injury": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Crack": 218,
+        "Detachment of Device or Device Component": 142,
+        "Device Reprocessing Problem": 99,
+        "Peeled/Delaminated": 99,
+        "Failure to Clean Adequately": 91,
+        "Degraded": 69,
+        "Corroded": 53,
+        "Residue After Decontamination": 45,
+        "Material Fragmentation": 41,
+        "Loss of or Failure to Bond": 27
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDT+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 891.0
+      }
+    }
+  ],
+  "specialty": "Gastroenterology, Urology"
+}
