@@ -32,5 +32,10 @@
     "name": "Catheter, Percutaneous",
     "updated": "2026-12-09",
     "specialty": "Cardiovascular"
+  },
+  "LWS": {
+    "name": "Implantable Cardioverter Defibrillator (Non-Crt)",
+    "updated": "2026-12-09",
+    "specialty": "Unknown"
   }
 }
