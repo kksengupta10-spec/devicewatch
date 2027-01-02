@@ -42,5 +42,10 @@
     "name": "Gastroscope And Accessories, Flexible/Rigid",
     "updated": "2026-12-09",
     "specialty": "Gastroenterology, Urology"
+  },
+  "FDT": {
+    "name": "Duodenoscope And Accessories, Flexible/Rigid",
+    "updated": "2026-12-09",
+    "specialty": "Gastroenterology, Urology"
   }
 }
