@@ -1,0 +1,310 @@
+{
+  "code": "LWS",
+  "name": "Implantable Cardioverter Defibrillator (Non-Crt)",
+  "scope": "Implantable Cardioverter Defibrillator (Non-Crt)",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Injury": 999,
+        "Malfunction": 944,
+        "Death": 20
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 575,
+        "Inappropriate/Inadequate Shock/Stimulation": 347,
+        "High impedance": 298,
+        "Adverse Event Without Identified Device or Use Problem": 286,
+        "Signal Artifact/Noise": 274,
+        "Failure to Read Input Signal": 137,
+        "Pacing Problem": 137,
+        "Impedance Problem": 125,
+        "Premature Discharge of Battery": 124,
+        "Fracture": 102
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Injury": 1030,
+        "Malfunction": 741,
+        "Death": 18
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 505,
+        "Inappropriate/Inadequate Shock/Stimulation": 364,
+        "Signal Artifact/Noise": 280,
+        "Adverse Event Without Identified Device or Use Problem": 262,
+        "High impedance": 236,
+        "Impedance Problem": 135,
+        "Failure to Read Input Signal": 130,
+        "Pacing Problem": 119,
+        "Premature Discharge of Battery": 119,
+        "Fracture": 111
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Injury": 1220,
+        "Malfunction": 863,
+        "Death": 26
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 669,
+        "Inappropriate/Inadequate Shock/Stimulation": 445,
+        "Signal Artifact/Noise": 347,
+        "High impedance": 320,
+        "Adverse Event Without Identified Device or Use Problem": 262,
+        "Failure to Read Input Signal": 162,
+        "Device Sensing Problem": 149,
+        "Pacing Problem": 140,
+        "Fracture": 134,
+        "Premature Discharge of Battery": 115
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1953.7
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Injury": 1103,
+        "Malfunction": 869,
+        "Death": 16
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 613,
+        "Inappropriate/Inadequate Shock/Stimulation": 398,
+        "Signal Artifact/Noise": 307,
+        "High impedance": 280,
+        "Adverse Event Without Identified Device or Use Problem": 268,
+        "Failure to Read Input Signal": 156,
+        "Impedance Problem": 120,
+        "Device Sensing Problem": 115,
+        "Under-Sensing": 115,
+        "Fracture": 112
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1962.0
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Injury": 1053,
+        "Malfunction": 834,
+        "Death": 14
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 646,
+        "Inappropriate/Inadequate Shock/Stimulation": 445,
+        "Signal Artifact/Noise": 375,
+        "High impedance": 271,
+        "Adverse Event Without Identified Device or Use Problem": 234,
+        "Failure to Read Input Signal": 198,
+        "Pacing Problem": 122,
+        "Device Sensing Problem": 112,
+        "High Capture Threshold": 103,
+        "Under-Sensing": 103
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1999.3
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Injury": 1084,
+        "Malfunction": 839,
+        "Death": 18
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 567,
+        "Inappropriate/Inadequate Shock/Stimulation": 384,
+        "High impedance": 290,
+        "Signal Artifact/Noise": 283,
+        "Adverse Event Without Identified Device or Use Problem": 282,
+        "Failure to Read Input Signal": 163,
+        "Pacing Problem": 147,
+        "Device Sensing Problem": 126,
+        "Under-Sensing": 124,
+        "Fracture": 115
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1943.3
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Injury": 1072,
+        "Malfunction": 963,
+        "Death": 23
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 653,
+        "Inappropriate/Inadequate Shock/Stimulation": 468,
+        "High impedance": 353,
+        "Signal Artifact/Noise": 323,
+        "Adverse Event Without Identified Device or Use Problem": 242,
+        "Pacing Problem": 194,
+        "Failure to Read Input Signal": 184,
+        "Device Sensing Problem": 162,
+        "Fracture": 129,
+        "Under-Sensing": 126
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1966.7
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Injury": 1109,
+        "Malfunction": 1038,
+        "Death": 13,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 703,
+        "Inappropriate/Inadequate Shock/Stimulation": 503,
+        "Signal Artifact/Noise": 373,
+        "High impedance": 350,
+        "Adverse Event Without Identified Device or Use Problem": 308,
+        "Failure to Read Input Signal": 215,
+        "Pacing Problem": 154,
+        "Device Sensing Problem": 150,
+        "Impedance Problem": 136,
+        "High Capture Threshold": 127
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 2053.3
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Injury": 828,
+        "Malfunction": 770,
+        "Death": 6,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 502,
+        "Inappropriate/Inadequate Shock/Stimulation": 307,
+        "Signal Artifact/Noise": 306,
+        "Adverse Event Without Identified Device or Use Problem": 257,
+        "High impedance": 215,
+        "Pacing Problem": 123,
+        "Fracture": 113,
+        "Failure to Read Input Signal": 102,
+        "Impedance Problem": 97,
+        "Device Sensing Problem": 93
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1941.3
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 963,
+        "Injury": 935,
+        "Other": 20,
+        "Death": 14
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 627,
+        "Inappropriate/Inadequate Shock/Stimulation": 450,
+        "Signal Artifact/Noise": 372,
+        "High impedance": 289,
+        "Adverse Event Without Identified Device or Use Problem": 267,
+        "Failure to Read Input Signal": 165,
+        "Pacing Problem": 145,
+        "Device Sensing Problem": 124,
+        "Fracture": 112,
+        "Under-Sensing": 104
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1899.3
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Injury": 1087,
+        "Malfunction": 1021,
+        "Other": 61,
+        "Death": 10
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 641,
+        "Inappropriate/Inadequate Shock/Stimulation": 435,
+        "Signal Artifact/Noise": 368,
+        "Adverse Event Without Identified Device or Use Problem": 312,
+        "High impedance": 312,
+        "Device Sensing Problem": 158,
+        "Pacing Problem": 156,
+        "Failure to Read Input Signal": 154,
+        "High Capture Threshold": 124,
+        "Under-Sensing": 124
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1905.3
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Injury": 937,
+        "Malfunction": 870,
+        "Death": 14,
+        "Other": 5
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Over-Sensing": 529,
+        "Inappropriate/Inadequate Shock/Stimulation": 374,
+        "Signal Artifact/Noise": 293,
+        "Adverse Event Without Identified Device or Use Problem": 284,
+        "High impedance": 267,
+        "Pacing Problem": 133,
+        "Failure to Read Input Signal": 120,
+        "Under-Sensing": 117,
+        "Device Sensing Problem": 114,
+        "Impedance Problem": 95
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:LWS+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 1979.0
+      }
+    }
+  ],
+  "specialty": "Unknown"
+}
