@@ -1,0 +1,295 @@
+{
+  "code": "FDS",
+  "name": "Gastroscope And Accessories, Flexible/Rigid",
+  "scope": "Gastroscope And Accessories, Flexible/Rigid",
+  "updated": "2026-12-09",
+  "rows": [
+    {
+      "month": "2025-12",
+      "events": {
+        "Malfunction": 4112,
+        "Injury": 6
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20251201+TO+20251231%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 1154,
+        "Communication or Transmission Problem": 831,
+        "No Display/Image": 724,
+        "Poor Quality Image": 705,
+        "Erratic or Intermittent Display": 283,
+        "Residue After Decontamination": 255,
+        "Device Reprocessing Problem": 223,
+        "Corroded": 95,
+        "Melted": 64,
+        "Image Display Error/Artifact": 52
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20251201+TO+20251231%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-01",
+      "events": {
+        "Malfunction": 4138,
+        "Injury": 16
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260101+TO+20260131%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 1288,
+        "Communication or Transmission Problem": 660,
+        "Poor Quality Image": 643,
+        "No Display/Image": 515,
+        "Erratic or Intermittent Display": 317,
+        "Residue After Decontamination": 317,
+        "Device Reprocessing Problem": 221,
+        "Corroded": 210,
+        "Melted": 70,
+        "Overheating of Device": 47
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260101+TO+20260131%5D&count=product_problems.exact&limit=10",
+      "metrics": {}
+    },
+    {
+      "month": "2026-02",
+      "events": {
+        "Malfunction": 3211,
+        "Injury": 4
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260201+TO+20260228%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 869,
+        "Communication or Transmission Problem": 538,
+        "Poor Quality Image": 508,
+        "No Display/Image": 400,
+        "Erratic or Intermittent Display": 278,
+        "Residue After Decontamination": 260,
+        "Device Reprocessing Problem": 113,
+        "Corroded": 103,
+        "Melted": 91,
+        "Overheating of Device": 87
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260201+TO+20260228%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3829.0
+      }
+    },
+    {
+      "month": "2026-03",
+      "events": {
+        "Malfunction": 3197,
+        "Injury": 2
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260301+TO+20260331%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Communication or Transmission Problem": 579,
+        "Failure to Clean Adequately": 560,
+        "No Display/Image": 411,
+        "Poor Quality Image": 409,
+        "Erratic or Intermittent Display": 348,
+        "Residue After Decontamination": 312,
+        "Device Reprocessing Problem": 259,
+        "Corroded": 138,
+        "Flare or Flash": 69,
+        "Melted": 60
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260301+TO+20260331%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3522.7
+      }
+    },
+    {
+      "month": "2026-04",
+      "events": {
+        "Malfunction": 3530,
+        "Injury": 6
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260401+TO+20260430%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 788,
+        "Poor Quality Image": 592,
+        "Communication or Transmission Problem": 569,
+        "No Display/Image": 430,
+        "Residue After Decontamination": 349,
+        "Device Reprocessing Problem": 269,
+        "Erratic or Intermittent Display": 224,
+        "Corroded": 161,
+        "Overheating of Device": 61,
+        "Thermal Decomposition of Device": 59
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260401+TO+20260430%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3316.7
+      }
+    },
+    {
+      "month": "2026-05",
+      "events": {
+        "Malfunction": 3352,
+        "Injury": 12
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260501+TO+20260531%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 768,
+        "Communication or Transmission Problem": 513,
+        "Poor Quality Image": 470,
+        "No Display/Image": 362,
+        "Residue After Decontamination": 337,
+        "Device Reprocessing Problem": 326,
+        "Erratic or Intermittent Display": 242,
+        "Corroded": 185,
+        "Melted": 56,
+        "Overheating of Device": 50
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260501+TO+20260531%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3366.3
+      }
+    },
+    {
+      "month": "2026-06",
+      "events": {
+        "Malfunction": 3292,
+        "Injury": 3
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260601+TO+20260630%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 783,
+        "Communication or Transmission Problem": 473,
+        "Residue After Decontamination": 461,
+        "Poor Quality Image": 414,
+        "No Display/Image": 389,
+        "Erratic or Intermittent Display": 295,
+        "Device Reprocessing Problem": 195,
+        "Corroded": 172,
+        "Thermal Decomposition of Device": 91,
+        "Crack": 79
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260601+TO+20260630%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3398.3
+      }
+    },
+    {
+      "month": "2026-07",
+      "events": {
+        "Malfunction": 3432,
+        "Injury": 5
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260701+TO+20260731%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 596,
+        "Communication or Transmission Problem": 501,
+        "Residue After Decontamination": 413,
+        "Erratic or Intermittent Display": 398,
+        "No Display/Image": 393,
+        "Poor Quality Image": 344,
+        "Device Reprocessing Problem": 315,
+        "Corroded": 173,
+        "Image Display Error/Artifact": 141,
+        "Crack": 60
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260701+TO+20260731%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3365.3
+      }
+    },
+    {
+      "month": "2026-08",
+      "events": {
+        "Malfunction": 3485,
+        "Death": 1,
+        "Injury": 1,
+        "Other": 1
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260801+TO+20260831%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 815,
+        "Communication or Transmission Problem": 455,
+        "Device Reprocessing Problem": 411,
+        "Residue After Decontamination": 395,
+        "Erratic or Intermittent Display": 388,
+        "No Display/Image": 388,
+        "Poor Quality Image": 374,
+        "Corroded": 217,
+        "Image Display Error/Artifact": 123,
+        "Misfocusing": 82
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260801+TO+20260831%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3406.7
+      }
+    },
+    {
+      "month": "2026-09",
+      "events": {
+        "Malfunction": 3897,
+        "Injury": 6
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260901+TO+20260930%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 1094,
+        "Poor Quality Image": 562,
+        "No Display/Image": 492,
+        "Communication or Transmission Problem": 489,
+        "Erratic or Intermittent Display": 434,
+        "Residue After Decontamination": 399,
+        "Device Reprocessing Problem": 343,
+        "Corroded": 310,
+        "Misfocusing": 97,
+        "Melted": 80
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20260901+TO+20260930%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3609.3
+      }
+    },
+    {
+      "month": "2026-10",
+      "events": {
+        "Malfunction": 3188,
+        "Death": 3
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20261001+TO+20261031%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Failure to Clean Adequately": 624,
+        "Communication or Transmission Problem": 487,
+        "No Display/Image": 476,
+        "Poor Quality Image": 437,
+        "Device Reprocessing Problem": 405,
+        "Erratic or Intermittent Display": 403,
+        "Residue After Decontamination": 368,
+        "Corroded": 222,
+        "Misfocusing": 78,
+        "Thermal Decomposition of Device": 60
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20261001+TO+20261031%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3527.3
+      }
+    },
+    {
+      "month": "2026-11",
+      "events": {
+        "Malfunction": 2995,
+        "Injury": 3
+      },
+      "eventsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20261101+TO+20261130%5D&count=event_type.exact&limit=10",
+      "problems": {
+        "Communication or Transmission Problem": 487,
+        "Failure to Clean Adequately": 484,
+        "Device Reprocessing Problem": 425,
+        "No Display/Image": 409,
+        "Erratic or Intermittent Display": 405,
+        "Residue After Decontamination": 377,
+        "Poor Quality Image": 306,
+        "Corroded": 194,
+        "Misfocusing": 94,
+        "Image Display Error/Artifact": 66
+      },
+      "problemsURL": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:FDS+AND+date_received:%5B20261101+TO+20261130%5D&count=product_problems.exact&limit=10",
+      "metrics": {
+        "Three-month average": 3364.0
+      }
+    }
+  ],
+  "specialty": "Gastroenterology, Urology"
+}
